@@ -37,7 +37,7 @@ Look for the shape, not only the level: is growth speeding up or slowing, are ma
 
 ## Stage 5: Balance sheet and capital allocation (4 to 5 calls)
 
-`GetDebtProfile` (build the maturity ladder with rates), `GetBuybackPrograms`, `GetDividendHistory`, and `GetAtmPrograms` if the company issues stock to fund itself. `GetNonGaapBridge` shows what is excluded from adjusted earnings and whether the exclusions recur.
+`GetDebtProfile` (build the maturity ladder with rates; if its instruments are incomplete, read the scheduled-maturities table in the latest annual report with `SearchDocument` and `ReadDocumentLines`), `GetBuybackPrograms`, `GetDividendHistory`, and `GetAtmPrograms` if the company issues stock to fund itself. `GetNonGaapBridge` shows what is excluded from adjusted earnings and whether the exclusions recur.
 
 ## Stage 6: Risks in the company's words (3 to 4 calls)
 

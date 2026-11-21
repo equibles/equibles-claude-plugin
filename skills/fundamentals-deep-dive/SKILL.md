@@ -17,6 +17,7 @@ Scope the work to the question. "How healthy is the balance sheet" needs steps 4
 4. **Balance sheet and debt.**
    - `GetFinancialStatement` with `statement: balance` for the latest period: cash, debt, working capital.
    - `GetDebtProfile` lists each note, loan and credit facility. Build a maturity ladder from it: what comes due in each of the next three to five years, at what interest rate, fixed or floating. Set the next 24 months of maturities against cash and free cash flow.
+   - If the profile's coverage note says instruments are incomplete, or maturities show as dashes, don't stop there: every annual report carries a table of scheduled debt maturities by year. `ListFilings` with `documentType: TenK` for the latest one, `SearchDocument` in it for "scheduled maturities of debt" (try "principal payments" or "maturities of long-term debt" if that misses), then `ReadDocumentLines` around the hit. Cite the lines.
    - If leverage is high, `GetDebtInstrument` on the largest instruments shows covenants.
    - For smaller or loss-making issuers, `GetGoingConcernStatus`.
 5. **Capital allocation and adjustments.** `GetBuybackPrograms` (authorized, spent, average price paid), `GetDividendHistory`, and `GetAtmPrograms` when the company funds itself by selling stock. `GetNonGaapBridge` shows what management adds back to reach adjusted figures; recurring "one-time" charges and large stock-pay add-backs deserve a sentence. `GetCompanyKpis` gives the operating metrics management reports, and `GetCustomerConcentration` any customer above 10% of revenue.
