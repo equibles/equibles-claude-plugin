@@ -4,15 +4,30 @@ Stock research workflows that teach Claude how to use Equibles market data well.
 
 ## Skills
 
+One company:
+
 | Skill | Use it for |
 | --- | --- |
-| `stock-snapshot` | A quick, sourced read on one stock or a short list: price and 52-week range, valuation against peers and its own history, analyst consensus, the next earnings date, recent news, and insider or short-interest flags. |
-| `earnings-preview` | Before a company reports: the date, consensus against management's guidance, the themes and analyst questions from the last call, KPIs to watch, and the options-implied move. |
+| `stock-snapshot` | A quick, sourced read on one stock: price and 52-week range, valuation against peers, analyst consensus, the next earnings date, recent news, and insider or short-interest flags. |
+| `earnings-preview` | Before a company reports: the date, consensus against management's guidance, its record against past guidance, themes and analyst questions from recent calls, KPI trends, and the options-implied move. |
 | `earnings-recap` | After a company reports: results against the consensus that stood before the release, the guidance change, management tone, key quotes with speakers, what analysts pressed on, and the stock's reaction. |
-| `fundamentals-deep-dive` | Business quality: multi-year growth, margins, cash conversion, segments, company KPIs, returns on capital, debt, customer concentration, non-GAAP adjustments, and valuation history against peers. |
-| `filing-research` | Questions answered from SEC filings and earnings-call transcripts, with verbatim quotes and the document, date and line numbers for each. |
+| `fundamentals-deep-dive` | The financials: multi-year growth, margins, cash conversion, dilution, returns on capital, debt maturities, capital returns, non-GAAP adjustments, and valuation history. |
+| `filing-research` | What a company said or disclosed, from SEC filings and earnings calls, with verbatim quotes and the document, date, line numbers and link for each. |
+| `investment-memo` | Deep research: a full report with the record, management's track record, competitive position, risks, ownership, valuation, a bull case, a bear case, and what would change the view. |
 
-In Claude Code, run a skill directly, for example `/equibles:earnings-preview NVDA`, or just ask a question and Claude picks the matching skill.
+Across companies:
+
+| Skill | Use it for |
+| --- | --- |
+| `peer-comparison` | Two or more companies side by side, or a peer group built for one company: growth, margins, returns, leverage, valuation, and what explains the gaps. |
+| `thematic-research` | A theme across the whole market: which companies are exposed to or talking about a topic, in their own words, how the discussion is trending, and how large the exposure is. |
+| `supply-chain-map` | A company's customers, suppliers, competitors and partners, who depends on whom, and what one company's results mean for the others. |
+| `ownership-research` | Who owns a stock and who is buying or selling it (institutions, insiders, activists), or what a given fund holds and did last quarter. |
+| `stock-screen` | An idea in plain words turned into a screen: fundamentals, valuation against history, growth, price action, short interest, insider and ownership signals. |
+
+In Claude Code, run a skill directly, for example `/equibles:earnings-preview NVDA` or `/equibles:investment-memo UBER`, or just ask a question and Claude picks the matching skill.
+
+Each skill tells Claude to keep tool calls to what the question needs. A snapshot takes about seven calls; a full investment memo takes 35 to 50, which matters on the Equibles free plan (100 requests a day). A few datasets (supply-chain relationships, option data) need a paid Equibles plan; the skills say so and carry on without them.
 
 ## What it connects to
 

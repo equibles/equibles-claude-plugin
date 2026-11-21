@@ -1,8 +1,8 @@
 {
   "name": "equibles",
   "displayName": "Equibles",
-  "version": "0.1.0",
-  "description": "Stock research workflows for Claude on Equibles data: quick stock snapshots, earnings previews and recaps, fundamentals deep dives, and quoted answers from SEC filings and earnings-call transcripts.",
+  "version": "0.2.0",
+  "description": "Stock research workflows for Claude on Equibles data: stock snapshots, earnings previews and recaps, fundamentals, filing research with citations, peer comparisons, market-wide thematic research, supply-chain mapping, ownership research, stock screens and full investment memos.",
   "author": {
     "name": "Equibles, Lda",
     "url": "https://equibles.com"
@@ -15,7 +15,9 @@
     "sec-filings",
     "financial-data",
     "investing",
-    "research"
+    "research",
+    "13f",
+    "stock-screener"
   ],
   "icon": "./assets/icon.png",
   "documentationUrl": "https://equibles.com/docs/mcp",

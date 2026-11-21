@@ -1,5 +1,5 @@
 ---
-tags: [stock-snapshot]
+tags: [peer-comparison]
 max_turns: 30
 timeout_seconds: 900
 allowed_tools: [Skill, Read]

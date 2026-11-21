@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: investment-memo-uber
+expected_outcome: |
+  A structured research memo on Uber with a multi-year financial record, management's guidance track record, a peer comparison, balance sheet and capital allocation, risks quoted from filings, ownership, valuation against history and peers, an evidence-backed bull case and bear case, and what would change the view.

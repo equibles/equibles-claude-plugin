@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ownership-pltr-smart-money
+expected_outcome: |
+  A read on Palantir's ownership: the quarter's largest institutional buyers and sellers by shares, holder-base quality signals, open-market insider trades, with the 13F quarter and its limits stated.

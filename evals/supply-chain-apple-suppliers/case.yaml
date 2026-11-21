@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: supply-chain-apple-suppliers
+expected_outcome: |
+  A table of Apple's suppliers with roles and any stated revenue share, ranked by how dependent each is on Apple, with evidence for each link and a caveat that unlisted relationships are not evidence of none.

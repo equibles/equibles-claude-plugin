@@ -5,16 +5,23 @@ description: Recaps a company's just-reported quarter using Equibles data. Cover
 
 # Earnings recap
 
-The useful recap is the one that separates what changed from what was expected. That means comparing results with the consensus as it stood before the release (not after analysts revised), comparing new guidance with the old, and letting management's and analysts' own words carry the story. Equibles has each of those pieces; this skill puts them in order.
+The useful recap separates what changed from what was expected. That means comparing results with the consensus as it stood before the release (not after analysts revised), comparing new guidance with the old, and letting management's and analysts' own words carry the story.
+
+The hard part is timing. In the first days after a report, the quarter exists in the earnings release and on the call but not yet in the filed financial statements. This skill reads the right source for each stage. Expect about ten tool calls.
 
 ## Steps
 
-1. **Find the call.** Call `GetEarningsCallEvent` for the quarter (omit `fiscalYear` and `fiscalQuarter` for the latest). It gives the call date and whether the transcript, audio, slides and release are available yet. If the transcript is still pending, say so and recap from the release and guidance.
-2. **Results against the pre-release bar.** Call `GetFinancialStatement` with `statement: income` and the quarter's `period` for reported revenue, operating income and EPS. Call `GetAnalystEstimates` with `asOf` set to the start of the release day in UTC (for example `2026-11-18T00:00:00Z`), so the comparison uses the consensus snapshot captured before the report. Quote the snapshot's capture date. Report each beat or miss in both dollars and percent.
-3. **Guidance change.** Call `GetGuidance` and compare the newest release with the one before it for the same periods: raised, lowered, maintained, initiated or withdrawn, with the old and new ranges.
-4. **The story.** Call `GetEarningsBrief` for the quarter (summary, bullish and bearish points, verbatim pull-quotes, and the shift against the prior brief) and `GetEarningsCallToneAndThemes` (tone and hedging scores, themes, and how they moved against the prior call).
-5. **The pushback.** Call `GetEarningsCallQuestions`. Group the questions by topic, and note which topics got evasive or short answers. To quote an exchange in full, read its turn range with `GetEarningsCallTranscript`.
-6. **The reaction.** Call `GetStockPrices` for the few sessions around the release and report the move from the last close before the release to the first close after it. If the call came after the close, the reaction is the next session.
+1. **Find the call and the story.** In parallel:
+   - `GetEarningsCallEvent` (omit the period for the latest): call date and which pieces exist yet (transcript, audio, slides, release).
+   - `GetEarningsBrief` with `limit: 2`: the summary, bullish and bearish points, verbatim quotes with speakers, the shift against the prior quarter's brief, and a table of the guidance issued at the call with its change against management's previous update.
+2. **Reported numbers, from the best source available.**
+   - Try `GetFinancialStatement` with `statement: income` and the quarter's `period`. If the quarter is there, use it.
+   - If it isn't (the 10-Q or 10-K is not filed yet), read the earnings release: `ListFilings` with the ticker, `documentType: EightK` and `itemNumber: 2.02` returns it; `SearchDocument` inside it for the income statement and the GAAP to non-GAAP reconciliation, then `ReadDocumentLines` around the hits. `GetCompanyKpis` and `GetNonGaapBridge` also carry figures taken from the release.
+   - Collect both GAAP and adjusted EPS when the company reports both. You need the adjusted one for the next step.
+3. **The pre-release bar.** `GetAnalystEstimates` with `asOf` set to the start of the release day in UTC (for example `2026-11-18T00:00:00Z`) returns the consensus snapshot captured before the report. Check the accounting basis the tool states for EPS, then compare like with like: adjusted consensus against adjusted reported EPS, GAAP against GAAP. Report each difference in dollars and percent, and quote the snapshot's capture date.
+4. **Guidance change.** Use the brief's guidance table. For anything it lacks, `GetGuidance` shows each release's ranges so the newest can be set against the one before: raised, lowered, maintained, initiated or withdrawn, with old and new ranges.
+5. **Tone and pushback.** `GetEarningsCallToneAndThemes` with `limit: 2` gives tone and hedging scores and themes for this call and the prior one. `GetEarningsCallQuestions` lists every analyst question with the firm. Group the questions by topic and note which topics drew the most follow-ups or the shortest answers. To quote an exchange in full, read its turn range with `GetEarningsCallTranscript`.
+6. **The reaction.** `GetStockPrices` for the sessions around the release: the move from the last close before the release to the first close after it. A release after the close means the reaction is the next session. Name both dates.
 
 ## Output
 
@@ -22,22 +29,22 @@ The useful recap is the one that separates what changed from what was expected. 
 ## <Company> (<TICKER>) <FQ FYxx> recap
 Reported <date>. <one-line verdict built from the facts below>
 
-| Metric | Reported | Consensus before release | Difference |
+| Metric | Reported | Consensus before release (<capture date>) | Difference |
 |---|---|---|---|
 | Revenue | ... | ... | ... |
-| EPS (GAAP or adjusted) | ... | ... | ... |
+| EPS (<GAAP or adjusted>) | ... | ... | ... |
 
-**Guidance:** <metric> raised, lowered or maintained, from <old range> to <new range>.
-**Tone:** <net tone and hedging vs prior call, top themes>.
+**Guidance:** <metric> raised, lowered or maintained, from <old> to <new>.
+**Tone:** net tone and hedging vs the prior call; themes that are new or dropped.
 **In their words:** 2 to 3 short quotes, each with speaker name and role.
-**What analysts pressed on:** 3 to 4 topics, each with the firm asking.
-**Stock reaction:** ±X% from <date> close to <date> close.
+**What analysts pressed on:** 3 to 4 topics, each with the firms asking.
+**Stock reaction:** ±X% from the <date> close to the <date> close.
 Sources: release, transcript, tools and dates.
 ```
 
 ## Accuracy rules
 
-- Match bases: compare adjusted EPS with adjusted consensus and GAAP with GAAP.
-- Attribute every quote to the speaker the transcript names. If the speaker shows as unresolved, say "an analyst" or "an executive" rather than guessing a name.
-- Keep quotes verbatim and short. Summaries are not quotes.
-- If a piece isn't available yet (transcript pending, brief not yet approved, the quarter's filing not yet in the financial facts), say what is missing rather than filling the gap.
+- Never compare an adjusted figure with a GAAP one. If only one basis is available on one side, say so and skip the beat or miss verdict for that line.
+- Attribute every quote to the speaker the tool names, with the role it gives. If a speaker is unresolved, write "an analyst" or "an executive"; don't guess a name, and don't correct a name from memory.
+- Quotes are verbatim and short. Summaries are not quotes.
+- If a piece isn't available yet (transcript pending, brief not yet approved, quarter not yet in the filed facts), say what is missing rather than filling the gap.

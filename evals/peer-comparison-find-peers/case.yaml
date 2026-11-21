@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: peer-comparison-find-peers
+expected_outcome: |
+  A stated peer set for Datadog with how it was chosen, one table comparing growth, profitability and valuation on consistent bases with data dates, and a short read of where Datadog leads and trails.
