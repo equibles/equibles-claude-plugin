@@ -18,8 +18,8 @@ People ask filing questions because they want the company's own words, not a sum
 2. **Search.** `SearchDocuments` with the `ticker`, the `documentTypes`, and concise terms in the language filings use ("Greater China net sales", not "how is China doing").
    - Leave `maxExcerptChars` at its default or set it no lower than about 600. Short excerpts get cut before the sentence that matters.
    - Use `match: phrase` when exact wording matters: a defined term, a product name, a quote the user remembers. Otherwise keep the default and try a synonym if results are thin.
-   - For a named document ("the latest 10-K", "the Q2 call"), `ListFilings` with the ticker and `documentType` gives its ID; then `SearchDocument` inside it. `searchMode: exact` returns precise line numbers for a literal string.
-3. **Read the context. Do not skip this.** Search line numbers are approximate (shown as "line ~N"), and excerpts cut off qualifiers like "except", "not" or "in the event that". For every passage you intend to quote, call `ReadDocumentLines` on roughly 20 lines either side of the hit. This gives you the exact line numbers for the citation, the section heading (a risk factor is a possibility, MD&A is a description of what happened, a note is an accounting fact), and for a call the name of the person speaking.
+   - For a named document ("the latest 10-K", "the Q2 call"), `ListFilings` with the ticker and `documentType` gives its ID; then `SearchDocument` inside it. `searchMode: exact` returns precise line numbers for a literal string, which tells you where to read in step 3; it does not replace that read.
+3. **Read the context with `ReadDocumentLines` before you quote anything.** A search excerpt, from either search tool and in any search mode, is a fragment: it cuts off qualifiers like "except", "not" or "in the event that", and it does not show which section the sentence sits in. For every passage you intend to quote, call `ReadDocumentLines` on roughly 20 lines either side of the hit. An answer built only on search excerpts is unfinished, however good the excerpts look. This gives you the exact line numbers for the citation, the section heading (a risk factor is a possibility, MD&A is a description of what happened, a note is an accounting fact), and for a call the name of the person speaking.
 4. **Change over time**, when asked ("when did they start saying", "what's new"):
    - On earnings calls, `GetTranscriptPhraseTrend` counts a word or phrase across the last 8 to 12 calls in one call, with mentions per call and sample quotes.
    - In filings, run the same search over successive years with `startDate` and `endDate`, then report the first appearance, the latest, and how the wording moved.
@@ -27,7 +27,7 @@ People ask filing questions because they want the company's own words, not a sum
 
 ## Output
 
-Lead with the direct answer in one or two sentences. Then the evidence, each item in this form:
+Before writing, check that each quote below came from a `ReadDocumentLines` result; if one did not, go back and read it. Lead with the direct answer in one or two sentences. Then the evidence, each item in this form:
 
 ```
 > "<verbatim quote>"

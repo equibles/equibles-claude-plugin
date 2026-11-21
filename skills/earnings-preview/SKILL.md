@@ -12,7 +12,7 @@ Expect about ten tool calls. Run each step's calls in parallel.
 ## Steps
 
 1. **Date and quarter.** `GetUpcomingInvestorEvents` with `eventType: EarningsCall` gives the date, time and webcast. If nothing is scheduled, say so and name the quarter expected next from the last report. Resolve a company name with `SearchListings` first.
-2. **The consensus bar.** `GetAnalystEstimates`: revenue, EPS and any segment or operating metrics for the quarter being reported and the current fiscal year, with the mean, range and analyst count. Note the accounting basis the tool states (EPS consensus is often adjusted) and the snapshot's capture date.
+2. **The consensus bar.** `GetAnalystEstimates`: revenue, EPS and any segment or operating metrics for the quarter being reported and the current fiscal year, with the mean, range and analyst count. Note the accounting basis shown in parentheses after each EPS figure, `(GAAP)` or `(Non-GAAP)` (most consensus EPS is non-GAAP; a figure without one has no stated basis), and the snapshot's capture date.
 3. **Management's own bar and its track record.** `GetGuidance`:
    - Find the guidance for the quarter and fiscal year about to be reported: range, GAAP or adjusted basis, and the release it came from.
    - For past quarters the tool shows the reported actual and a verdict against the guidance. Count them: a company that beat the top of its range in six of eight quarters guides conservatively, and the market knows it.
