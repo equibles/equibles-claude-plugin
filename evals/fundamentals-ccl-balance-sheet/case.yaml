@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fundamentals-ccl-balance-sheet
+expected_outcome: |
+  An assessment of Carnival's balance sheet: debt balances and instruments, maturities, interest rates, cash flow capacity, and trend, sourced to filings.

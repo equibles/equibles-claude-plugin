@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: earnings-recap-nvda
+expected_outcome: |
+  A recap of Nvidia's latest reported quarter that compares results with the consensus from before the release, states the guidance change, quotes named executives, and gives the stock reaction, all with dates and sources.

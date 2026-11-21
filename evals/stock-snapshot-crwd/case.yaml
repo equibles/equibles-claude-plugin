@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: stock-snapshot-crwd
+expected_outcome: |
+  A short snapshot of CrowdStrike with price and 52-week range, valuation against peers and its own history, consensus estimates, the next earnings date and recent news, each with dates and sources, and no buy or sell call.
