@@ -16,15 +16,15 @@ In Claude Code, run a skill directly, for example `/equibles:earnings-preview NV
 
 ## What it connects to
 
-The plugin adds one remote MCP server, `https://mcp.equibles.com/mcp`, the same server as the Equibles connector in Claude's directory. If you already connected that connector, the skills use the tools you have.
+The plugin adds one remote MCP server, `https://mcp.equibles.com/mcp`, the same server as the Equibles connector in Claude's directory. The skills work with whichever Equibles connection you have: the directory connector, a server you added yourself, or the plugin's own.
 
-- The first tool call asks you to sign in with an Equibles account over OAuth. Equibles has a free plan; some datasets need a paid plan (see https://equibles.com/pricing).
+- If the plugin's server is the one in use, sign in once with an Equibles account over OAuth (in Claude Code: `/mcp`, select it, then Authenticate). Equibles has a free plan; some datasets need a paid plan (see https://equibles.com/pricing).
 - Tool calls send only the arguments Claude passes (tickers, dates, search text) to Equibles, under the Equibles privacy policy: https://equibles.com/legal/privacy.
-- The plugin contains only text: skill instructions, this README, the manifest and the MCP server address. It runs no code on your machine and sends nothing to any other service.
+- The plugin contains only text files (skill instructions, this README, the manifest and the MCP server address) plus its icon. It runs no code on your machine and sends nothing to any other service.
 
 ## Data notes
 
-Figures come from regulatory filings, company investor-relations sources, exchange and market data, and Equibles' own processing of earnings calls. Every skill asks Claude to state the as-of date and source of each figure and to say plainly when data is missing. Nothing here is investment advice.
+Every skill asks Claude to state the as-of date and source of each figure and to say plainly when data is missing. Nothing here is investment advice.
 
 ## Support
 
