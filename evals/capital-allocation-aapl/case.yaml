@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: capital-allocation-aapl
+expected_outcome: |
+  A five-year sources and uses table, buyback execution judged against prices or valuation at the time, and the net change in shares.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: short-interest-gme
+expected_outcome: |
+  GameStop's current short position with its settlement date and trend, and a squeeze read framed as a screen, not a prediction.

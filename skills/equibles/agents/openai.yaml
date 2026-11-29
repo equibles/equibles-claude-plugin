@@ -1,0 +1,11 @@
+interface:
+  display_name: "Equibles"
+  short_description: "Sourced stock and market research on Equibles data"
+  default_prompt: "Use $equibles to research this stock or market question with dated, sourced Equibles data."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "equibles"
+      description: "Equibles stock market data and research connector"
+      transport: "streamable_http"
+      url: "https://mcp.equibles.com/mcp"

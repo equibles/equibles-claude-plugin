@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: crypto-btc-30d
+expected_outcome: |
+  Bitcoin's 30-day return from dated daily candles, priced in US dollars, without treating BTC as a stock ticker.

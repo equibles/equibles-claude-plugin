@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: guidance-record-amd
+expected_outcome: |
+  A count of how often AMD's results landed above, within or below its own guided ranges over several periods, by metric, with the current outlook.

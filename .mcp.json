@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "equibles": {
-      "type": "http",
+      "type": "streamable-http",
       "url": "https://mcp.equibles.com/mcp"
     }
   }

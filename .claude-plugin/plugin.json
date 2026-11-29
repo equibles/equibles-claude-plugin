@@ -1,8 +1,8 @@
 {
   "name": "equibles",
   "displayName": "Equibles",
-  "version": "0.2.0",
-  "description": "Stock research workflows for Claude on Equibles data: stock snapshots, earnings previews and recaps, fundamentals, filing research with citations, peer comparisons, market-wide thematic research, supply-chain mapping, ownership research, stock screens and full investment memos.",
+  "version": "0.3.0",
+  "description": "Stock and market research for Claude on Equibles data: one skill that routes each question to the matching workflow (snapshots, financials and models, earnings previews and recaps, filings with line citations, ownership and insiders, short interest, options, valuation, credit, screens, peer and industry comparisons, supply chains, Congress and government contracts, funds, macro, crypto and forex, international companies, and your Equibles portfolios), with every figure dated and sourced.",
   "author": {
     "name": "Equibles, Lda",
     "url": "https://equibles.com"

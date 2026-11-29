@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: etf-smh-holdings
+expected_outcome: |
+  SMH's largest holdings with weights and the holdings date, and a concentration measure such as the top-10 weight.

@@ -1,0 +1,36 @@
+{
+  "author": {
+    "name": "Equibles, Lda"
+  },
+  "description": "Equibles gives ChatGPT direct access to stock market data for researching US, European, Chinese and Hong Kong stocks, so answers are grounded in primary sources instead of recall.\n\nAsk for a stock price, a company's financial statements, the full text of its filings and annual reports, or its earnings call transcripts. Pull US option chains with strikes, greeks, implied volatility and open interest, 13F institutional holdings, insider transactions, congressional trades and short interest, European short-position disclosures, and Federal Reserve economic series.\n\n120+ tools across those datasets.",
+  "interface": {
+    "capabilities": [],
+    "category": "Finance",
+    "defaultPrompt": [
+      "Compare NVDA's latest valuation, earnings, and institutional ownership with AMD.",
+      "Analyze NVDA's nearest option expiration, including IV, Greeks, open interest, and spreads.",
+      "Search NVIDIA's latest 10-K and cite its data center revenue and key risks."
+    ],
+    "developerName": "Equibles, Lda",
+    "displayName": "Equibles",
+    "longDescription": "Equibles gives ChatGPT direct access to stock market data for researching US, European, Chinese and Hong Kong stocks, so answers are grounded in primary sources instead of recall.\n\nAsk for a stock price, a company's financial statements, the full text of its filings and annual reports, or its earnings call transcripts. Pull US option chains with strikes, greeks, implied volatility and open interest, 13F institutional holdings, insider transactions, congressional trades and short interest, European short-position disclosures, and Federal Reserve economic series.\n\n120+ tools across those datasets.",
+    "privacyPolicyURL": "https://equibles.com/legal/privacy",
+    "shortDescription": "Stock market data & options",
+    "supportURL": "https://equibles.com/legal/contact",
+    "termsOfServiceURL": "https://equibles.com/legal/terms",
+    "websiteURL": "https://equibles.com",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png"
+  },
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "name": "app-6a64122eab2c8191ba139220db8963ef",
+  "version": "1.0.7",
+  "extensions": {
+    "com.openai": {
+      "publication": {
+        "release_notes": "Add the Equibles research skill: one skill that routes a question to the matching research workflow (snapshots, financials, earnings previews and recaps, filings with line citations, ownership, short interest, options, valuation, credit, screens, peer comparisons, macro and more) and tells the model which Equibles tools to call, how to cite each figure and when to draw a card. The connected MCP server and its tools are unchanged."
+      }
+    }
+  }
+}

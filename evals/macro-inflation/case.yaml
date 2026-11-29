@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: macro-inflation
+expected_outcome: |
+  The latest year-over-year inflation reading with its reference month, and its path over two years, from Equibles economic series.
