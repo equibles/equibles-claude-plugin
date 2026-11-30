@@ -4,7 +4,7 @@ Read [the Equibles MCP contract](mcp-contract.md), especially its account-action
 
 ## Read
 
-- `GetMyPortfolio` with no argument lists portfolios (one portfolio returns in full); pass its `portfolio` name for stock and option lots, cost basis, realized and unrealized profit, and watched instruments. It includes portfolios colleagues shared with the user's organization.
+- `GetMyPortfolio` with no argument lists portfolios (one portfolio returns in full); give its `portfolio` name for stock and option lots, cost basis, realized and unrealized profit, and watched instruments. It includes portfolios colleagues shared with the user's organization.
 - Analysis on holdings: take the tickers from the portfolio and run the matching workflow on them, for example one `ScreenStocks` call with `tickers` for valuation and momentum across the book, or [watchlist monitor](watchlist-monitor.md) for what changed.
 - Trackers (recurring, verified website data collections the user set up): `ListWebDataFeeds` lists them with schedule and last run; `GetWebDataFeed` with the tracker name returns its latest verified result, or the one at or before `capturedAtOrBefore`. Both are read-only and never contact the source site. To create or edit a tracker, point the user to the Equibles Portal (Dashboard, Trackers).
 
