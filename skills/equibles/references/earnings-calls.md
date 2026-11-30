@@ -4,7 +4,7 @@ Read [the Equibles MCP contract](mcp-contract.md). Separate what management said
 
 ## Pick the call
 
-- `GetEarningsCallEvent` (omit the period for the latest, or pass `fiscalYear` and `fiscalQuarter` on the company's calendar): the call date and the status of each material (transcript, audio, slides, release), with document ids and guidance rows from the release.
+- `GetEarningsCallEvent` (omit the period for the latest, or give `fiscalYear` and `fiscalQuarter` on the company's calendar): the call date and the status of each material (transcript, audio, slides, release), with document ids and guidance rows from the release.
 - `ListInvestorEvents` with `eventType` (`EarningsCall`, `Conference`, `CapitalMarketsDay`, `AGM` and others) for every event and its event id. The latest event with a transcript is not always the newest event.
 
 ## Fetch by question
@@ -14,7 +14,7 @@ Read [the Equibles MCP contract](mcp-contract.md). Separate what management said
 - **An exact exchange or quote:** `GetEarningsCallTranscript` with the period, `limit` up to 200 turns and `offset` to page; read only the turn range you need. For a conference or investor day, `GetInvestorEventTranscript` with the `eventId`.
 - **Tone:** `GetEarningsCallToneAndThemes` (`limit` 2 for this call against the last): net tone, hedging and per-theme tone. `GetEarningsCallThemeHistory` (`calls` up to 12): which themes are new, recurring or dropped.
 - **Did they mention X, and since when:** `GetTranscriptPhraseTrend` with the `phrase`: mentions per call, rate per 10,000 words, prepared remarks against Q&A, with short quotes.
-- **A call happening now:** on plans that include live text, `GetEarningsCallTranscript` returns the lines so far; pass `after` and `run` from the previous answer to get only new lines.
+- **A call happening now:** on plans that include live text, `GetEarningsCallTranscript` returns the lines so far; give `after` and `run` from the previous answer to get only new lines.
 - **Slides:** `GetInvestorEventSlideMetadata` with the event id gives the deck's public PDF or slide images.
 
 ## Read
