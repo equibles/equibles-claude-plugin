@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: technicals-nvda
+expected_outcome: |
+  NVIDIA's latest RSI and its close against the 50-day and 200-day moving averages, each dated, read in one indicators call.

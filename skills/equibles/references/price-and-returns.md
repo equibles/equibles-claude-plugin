@@ -10,7 +10,7 @@ Read [the Equibles MCP contract](mcp-contract.md). Answer how a stock has traded
 - **Splits:** `GetStockSplits` says whether stored prices are already restated across each split. A restated split needs no adjustment; an unconfirmed one is a break in the series.
 - **Dividends:** `GetDividendHistory` for ex-dates and amounts per share.
 - **What it trades with:** `GetCorrelatedStocks` with `scope` `Industry`, `Sector` or `Market` and `direction` `Positive` or `Negative`.
-- **Technicals:** use the technical-indicator tools the session lists (Bollinger Bands, average true range, on-balance volume, stochastic oscillator), each with its own window parameters. For a quick read across many tickers, `ScreenStocks` with `tickers` and `columns: rsi, pricesma50, pricesma200, volatility, beta, relativevolume`.
+- **Technicals:** `GetTechnicalIndicators` with `indicators` as ids and optional parameters (`rsi, sma(50), sma(200), macd(12,26,9), bbands`): up to 10 indicators in one call, in one table by date; `maxResults: 1` gives the latest values only. `ListTechnicalIndicators` names every id (trend, momentum, volatility and volume families) with its parameters and columns. For a coin or a currency pair, set `market` ([crypto and forex](crypto-and-forex.md)); a bare `BTC` is a stock ticker here. For a quick read across many tickers, `ScreenStocks` with `tickers` and `columns: rsi, pricesma50, pricesma200, volatility, beta, relativevolume`.
 - **The market itself:** `GetVixHistory` for volatility, or an index ETF (`SPY`, `QQQ`, `IWM`) as the benchmark.
 
 ## Calculate
@@ -25,4 +25,4 @@ Read [the Equibles MCP contract](mcp-contract.md). Answer how a stock has traded
 
 Lead with the move (for example "+18.4% from the 2025-12-31 close to the 2026-11-27 close"), then the range, drawdown from the high, and any splits or dividends that matter. For comparisons, one table with the same window for every ticker.
 
-**Card (when asked, or unasked only after a bracketed Show line):** `ShowPriceChart` with the same symbol and dates, for a question on how a stock has done or a request to see or chart the price (the price answer names it). One chart; for several tickers, pick the subject unless the user asked otherwise.
+**Card (when asked, or unasked only after a bracketed Show line):** `ShowPriceChart` with the same symbol and dates, for a question on how a stock has done or a request to see or chart the price (the price answer names it). When the user asks to see an indicator, give `indicators` the same ids on a daily chart. One chart; for several tickers, pick the subject unless the user asked otherwise.

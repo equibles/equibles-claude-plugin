@@ -25,11 +25,11 @@
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",
   "name": "app-6a64122eab2c8191ba139220db8963ef",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "Add the Equibles research skill: one skill that routes a question to the matching research workflow (snapshots, financials, earnings previews and recaps, filings with line citations, ownership, short interest, options, valuation, credit, screens, peer comparisons, macro and more) and tells the model which Equibles tools to call, how to cite each figure and when to draw a card. The connected MCP server and its tools are unchanged."
+        "release_notes": "The Equibles research skill now reads technical indicators through the one indicators tool, several in one call, for stocks, ETFs, coins and currency pairs, and draws them on the price chart when the user asks to see one. The MCP connection is unchanged."
       }
     }
   }

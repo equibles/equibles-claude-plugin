@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: technicals-btc
+expected_outcome: |
+  Bitcoin's latest RSI and MACD from the indicators tool read as a coin (market crypto), dated, never as the stock ticker BTC.

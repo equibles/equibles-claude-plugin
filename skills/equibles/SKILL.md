@@ -72,7 +72,7 @@ Use Equibles as a research system, not a lookup table. Take the question as aske
 | What changed across a list of stocks | [Watchlist monitor](references/watchlist-monitor.md) |
 | IPOs, private placements, at-the-market offerings | [IPOs and offerings](references/ipos-and-offerings.md) |
 | Rates, inflation, jobs, the calendar, VIX, futures positioning | [Macro and markets](references/macro-and-markets.md) |
-| Crypto coins and currency pairs | [Crypto and forex](references/crypto-and-forex.md) |
+| Crypto coins and currency pairs, their prices and technicals | [Crypto and forex](references/crypto-and-forex.md) |
 | A company based or listed outside the US, ADRs and US dual listings included, whatever the question (read it beside the matching workflow) | [International companies](references/international-companies.md) |
 
 ## The user's account
