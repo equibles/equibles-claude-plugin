@@ -2,18 +2,18 @@
   "author": {
     "name": "Equibles, Lda"
   },
-  "description": "Equibles gives ChatGPT direct access to stock market data for researching US, European, Chinese and Hong Kong stocks, so answers are grounded in primary sources instead of recall.\n\nAsk for a stock price, a company's financial statements, the full text of its filings and annual reports, or its earnings call transcripts. Pull US option chains with strikes, greeks, implied volatility and open interest, 13F institutional holdings, insider transactions, congressional trades and short interest, European short-position disclosures, and Federal Reserve economic series.\n\n120+ tools across those datasets.",
+  "description": "Equibles gives ChatGPT sourced stock market data on more than 32,000 stocks in 21 countries, so answers come from filings and market records instead of recall.\n\nAsk for a live quote or a price chart with technical indicators, a company's financial statements, KPIs and guidance, or the exact passage in its filings and annual reports. Play an earnings call and read its transcript. Pull US option chains with greeks, implied volatility and open interest, 13F institutional holdings, insider transactions, congressional trades and short interest, European short-position disclosures, and Federal Reserve economic series.\n\nMore than 1.1 million filings and reports and 130,000 earnings call transcripts, each figure dated and sourced.",
   "interface": {
     "capabilities": [],
     "category": "Finance",
     "defaultPrompt": [
       "Compare NVDA's latest valuation, earnings, and institutional ownership with AMD.",
-      "Analyze NVDA's nearest option expiration, including IV, Greeks, open interest, and spreads.",
+      "Play Amazon's latest earnings call and list what analysts asked about.",
       "Search NVIDIA's latest 10-K and cite its data center revenue and key risks."
     ],
     "developerName": "Equibles, Lda",
     "displayName": "Equibles",
-    "longDescription": "Equibles gives ChatGPT direct access to stock market data for researching US, European, Chinese and Hong Kong stocks, so answers are grounded in primary sources instead of recall.\n\nAsk for a stock price, a company's financial statements, the full text of its filings and annual reports, or its earnings call transcripts. Pull US option chains with strikes, greeks, implied volatility and open interest, 13F institutional holdings, insider transactions, congressional trades and short interest, European short-position disclosures, and Federal Reserve economic series.\n\n120+ tools across those datasets.",
+    "longDescription": "Equibles gives ChatGPT sourced stock market data on more than 32,000 stocks in 21 countries, so answers come from filings and market records instead of recall.\n\nAsk for a live quote or a price chart with technical indicators, a company's financial statements, KPIs and guidance, or the exact passage in its filings and annual reports. Play an earnings call and read its transcript. Pull US option chains with greeks, implied volatility and open interest, 13F institutional holdings, insider transactions, congressional trades and short interest, European short-position disclosures, and Federal Reserve economic series.\n\nMore than 1.1 million filings and reports and 130,000 earnings call transcripts, each figure dated and sourced.",
     "privacyPolicyURL": "https://equibles.com/legal/privacy",
     "shortDescription": "Stock market data & options",
     "supportURL": "https://equibles.com/legal/contact",
@@ -25,11 +25,11 @@
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",
   "name": "app-6a64122eab2c8191ba139220db8963ef",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "The Equibles research skill now reads technical indicators through the one indicators tool, several in one call, for stocks, ETFs, coins and currency pairs, and draws them on the price chart when the user asks to see one. The MCP connection is unchanged."
+        "release_notes": "Listing text only: the description now states current coverage (more than 32,000 stocks in 21 countries, 1.1 million filings and reports, 130,000 earnings call transcripts) and one starter prompt plays an earnings call. The skill and the MCP connection are unchanged."
       }
     }
   }
