@@ -1,7 +1,7 @@
 {
   "name": "equibles",
   "displayName": "Equibles",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Stock research on live market data: prices, options, financials, filings with line citations, earnings calls, 13F and insider ownership, screens and valuations, every figure dated and sourced.",
   "author": {
     "name": "Equibles, Lda",

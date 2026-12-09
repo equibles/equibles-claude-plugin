@@ -11,10 +11,10 @@ Read [the Equibles MCP contract](mcp-contract.md). Separate what management said
 
 - **The gist of a call:** `GetEarningsBrief` (`limit` 1 to 8): a verified summary, bullish and bearish points, verbatim pull-quotes with speakers, the shift against the previous brief, and the guidance issued at the call.
 - **What analysts asked:** `GetEarningsCallQuestions` (by `ticker` and period, or `eventId` for any event): each analyst turn with firm, full question, who answered and the turn range.
-- **An exact exchange or quote:** `GetEarningsCallTranscript` with the period, `limit` up to 200 turns and `offset` to page; read only the turn range you need. For a conference or investor day, `GetInvestorEventTranscript` with the `eventId`.
+- **An exact exchange or quote:** `GetEarningsCallTranscript`, one tool for every event: the `ticker` and period for an earnings call, or the `eventId` for any event (conference, investor day, shareholder meeting); `limit` up to 200 turns and `offset` to page; read only the turn range you need.
 - **Tone:** `GetEarningsCallToneAndThemes` (`limit` 2 for this call against the last): net tone, hedging and per-theme tone. `GetEarningsCallThemeHistory` (`calls` up to 12): which themes are new, recurring or dropped.
 - **Did they mention X, and since when:** `GetTranscriptPhraseTrend` with the `phrase`: mentions per call, rate per 10,000 words, prepared remarks against Q&A, with short quotes.
-- **A call happening now:** on plans that include live text, `GetEarningsCallTranscript` returns the lines so far; give `after` and `run` from the previous answer to get only new lines.
+- **A call happening now:** on plans that include live text, `GetEarningsCallTranscript` (by ticker or `eventId`) returns the lines so far; give `after` and `run` from the previous answer to get only new lines.
 - **Slides:** `GetInvestorEventSlideMetadata` with the event id gives the deck's public PDF or slide images.
 
 ## Read

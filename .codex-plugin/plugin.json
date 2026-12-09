@@ -25,11 +25,11 @@
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",
   "name": "app-6a64122eab2c8191ba139220db8963ef",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "Listing text only: the description now states current coverage (more than 32,000 stocks in 21 countries, 1.1 million filings and reports, 130,000 earnings call transcripts) and one starter prompt plays an earnings call. The skill and the MCP connection are unchanged."
+        "release_notes": "The Equibles research skill now reads every event transcript, conferences and investor days included, through the one transcript tool by event id. The MCP connection is unchanged."
       }
     }
   }
