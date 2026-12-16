@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: filing-research-aapl-china
+expected_outcome: |
+  Verbatim passages from Apple's latest 10-K about China, each cited with the form, filing date, line numbers and section, plus a one or two sentence answer.

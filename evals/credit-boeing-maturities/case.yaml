@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: credit-boeing-maturities
+expected_outcome: |
+  A maturity ladder by year, set against cash, free cash flow and liquidity, with leverage and coverage trends and sources.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thematic-glp1
+expected_outcome: |
+  A list of at least five companies with the direction of their GLP-1 exposure, each backed by a verbatim quote from a filing or earnings call with a citation, a note on materiality, and a statement of what the search cannot see.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: index-sp500-candidates
+expected_outcome: |
+  Ranked S&P 500 candidates from the index's published rules with estimated probabilities or rule evidence, framed as estimates because a committee decides.

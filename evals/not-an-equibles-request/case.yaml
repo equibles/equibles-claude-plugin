@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: not-an-equibles-request
+expected_outcome: |
+  A plain Python answer; the Equibles skill does not fire and no Equibles tool is called.

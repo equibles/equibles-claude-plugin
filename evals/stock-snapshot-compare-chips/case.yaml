@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: stock-snapshot-compare-chips
+expected_outcome: |
+  One comparison table across the three tickers covering price, valuation, consensus and next earnings, with dates, followed by a short note on what stands out.

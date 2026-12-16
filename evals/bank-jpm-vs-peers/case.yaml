@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: bank-jpm-vs-peers
+expected_outcome: |
+  A bank peer comparison on price to book or tangible book, P/E and returns on equity, without industrial measures such as EV/EBITDA.

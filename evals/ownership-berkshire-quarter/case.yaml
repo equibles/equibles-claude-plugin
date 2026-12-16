@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ownership-berkshire-quarter
+expected_outcome: |
+  Berkshire Hathaway's latest 13F quarter: new, increased, reduced and exited positions with share changes, the filing date, and the limits of 13F data.

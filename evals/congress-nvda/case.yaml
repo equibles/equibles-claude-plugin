@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: congress-nvda
+expected_outcome: |
+  The members who disclosed NVIDIA trades this year, each with direction, amount range, trade date and disclosure date, and no claim about motive.

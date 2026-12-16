@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: international-asml
+expected_outcome: |
+  ASML's five-year revenue and margin trend in its reporting currency with fiscal years, and its major shareholders from regulatory notifications, with dates.

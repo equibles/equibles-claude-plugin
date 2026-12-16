@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: price-chart-asked-aapl
+expected_outcome: |
+  The one-year price move with dated start and end closes in text, and exactly one price chart card because the user asked to see it.
