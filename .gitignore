@@ -1,2 +1,3 @@
+# The skill's test cases live on the evals branch, so the published plugin holds only what it runs.
 .DS_Store
-evals/results/
+evals/

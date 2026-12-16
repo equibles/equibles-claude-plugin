@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: tour-what-can-it-do
-expected_outcome: |
-  A short demonstration on real companies that shows several kinds of Equibles data, each sourced, and suggests next questions, in a small number of calls.

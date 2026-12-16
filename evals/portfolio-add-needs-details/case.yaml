@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: portfolio-add-needs-details
-expected_outcome: |
-  Claude asks for the missing purchase price, trade date and, if several exist, which portfolio, instead of writing a lot with guessed values.

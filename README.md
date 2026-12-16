@@ -81,7 +81,6 @@ The plugin adds one remote MCP server, `https://mcp.equibles.com/mcp`, the same 
 - `.claude-plugin/plugin.json`: the Claude plugin.
 - `.codex-plugin/plugin.json`: the OpenAI (ChatGPT and Codex) package, the existing Equibles listing with the skill added; see [OpenAI listing](docs/openai-listing.md) for how to upload a release.
 - `skills/equibles/`: the skill (`SKILL.md`, `references/` with one file per workflow, `agents/openai.yaml` for Codex).
-- `evals/`: test cases for the Claude Code plugin evaluator (prompt, graders) that check the skill fires, reads the right workflow, uses the right tools, draws no unasked card without the server's pointer, and grounds its figures. The no-card checks assume the test client declares no MCP Apps, as Claude Code does today.
 
 ## Data notes
 
