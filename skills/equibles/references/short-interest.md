@@ -10,7 +10,7 @@ Read [the Equibles MCP contract](mcp-contract.md). Short data comes in several k
 - **Fails to deliver:** `GetFailsToDeliver` (SEC, twice a month): the outstanding balance on each settlement date. Never sum it across dates.
 - **Squeeze candidates:** `GetShortSqueezeScores` ranks stocks by a peer-relative 0 to 100 score (short interest, days to cover, price against VWAP, short-volume trend, fails, catalysts); give `ticker` for one stock's score and factor breakdown. Set `minMarketCap` and `minDollarVolume` floors to drop illiquid names.
 - **Market-wide:** `GetShortInterestSnapshot` (latest settlement, sorted by days to cover; set `minAvgDailyVolume` to drop capped illiquid rows) and `GetLargestShortVolume` for one day.
-- **Outside the US:** `GetEuropeanShortPositions` (net short disclosures to European regulators, individual holders where published) and `GetCanadianShortPositions` (CIRO, twice a month).
+- **Outside the US:** `GetShortInterest` with the `MIC:TICKER` reads the totals regulators publish (CIRO for Canada, Norway, Sweden); `GetShortPositionDisclosures` reads the net short positions named holders disclosed to European registers. Disclosures are not total short interest: never add them up.
 
 ## Read
 

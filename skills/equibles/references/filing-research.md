@@ -23,7 +23,7 @@ An unknown value is answered with every accepted type.
 4. **Change over time**, when asked:
    - On calls, `GetTranscriptPhraseTrend` counts a phrase across the last 8 to 12 calls in one call, split between prepared remarks and Q&A.
    - In filings, search the same terms in successive annual reports (bounded by dates) and report the first appearance, the latest, and how the wording moved. To compare this year's risk factors with last year's, read both passages.
-5. **Outside the US:** `GetCanadianFilings` (SEDAR+) and `GetBrazilianFilings` (B3) list a company's regulatory documents with links; `SearchDocuments` also takes a `MIC:TICKER` for annual reports Equibles holds.
+5. **Outside the US:** `ListFilings` with the `MIC:TICKER` also lists the filing register covered for that listing (SEDAR+ for Canada, CVM for Brazil), narrowed by `query` title words. Register rows carry a page link but no searchable text; `SearchDocuments` takes the `MIC:TICKER` for the reports Equibles holds.
 
 ## Output
 
