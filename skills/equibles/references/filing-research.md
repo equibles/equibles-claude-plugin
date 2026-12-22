@@ -41,4 +41,4 @@ End with one line on what was searched: document types, dates and terms.
 - Absence is a finding only within what you searched: "not found in <documents> searched for <terms>".
 - Keep the company's statements apart from your reading, and mark the reading as yours.
 
-**Card (when asked, or unasked only after a bracketed Show line):** only when the user asks to open, see or read the filing: `ShowFiling` with the `documentId`, and `fromLine`, `toLine` and `citedText` for the passage you quoted. Filing answers stay text otherwise.
+**Card:** only when the user asks to open, see or read the filing: `ShowFiling` with the `documentId`, plus `fromLine`, `toLine` and `citedText` for the passage you quoted, or `section` for one part. It opens the filing and returns no text of it, so what a filing says still comes from the tools above.

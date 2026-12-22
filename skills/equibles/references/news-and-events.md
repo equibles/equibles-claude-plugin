@@ -23,4 +23,4 @@ Read [the Equibles MCP contract](mcp-contract.md). Lead with what changed and wh
 
 Lead with the two or three items that matter, each with its date, a one-line impact and its link. Then the rest compactly, and the window and sources searched.
 
-**Card (when asked, or unasked only after a bracketed Show line):** none. For a filing the user asks to open, `ShowFiling` (see [filing research](filing-research.md)).
+**Card:** none. For a filing the user asks to open, `ShowFiling` (see [filing research](filing-research.md)).

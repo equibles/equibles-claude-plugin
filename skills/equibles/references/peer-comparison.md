@@ -38,4 +38,4 @@ Peer set: <names>, chosen by <how>. Imperfect comparables: <which and why>.
 - Don't rank on one metric; a higher margin with shrinking revenue is not "better".
 - Leave a company out of an average it has no data for, and say so. Keep a column on one accounting basis.
 
-**Card (when asked, or unasked only after a bracketed Show line):** if the user asks to see the comparison table, `ShowScreenerResults` with the screen's arguments as its filters; for one line item charted across the peers, `ShowFinancialMetric`.
+**Card:** none by default. If the user asks to see the table, `ShowScreenerResults` with the arguments of step 2 as its `filters`, in place of that call; when the question is one line item across the peers, `ShowFinancialMetric` in place of step 3.

@@ -24,4 +24,4 @@ Read [the Equibles MCP contract](mcp-contract.md). Short data comes in several k
 
 Lead with the current position (shares short, percent of shares, days to cover, settlement date) and its trend over the last six to twelve settlements, then daily short volume or fails only if they add something, and the squeeze score if asked.
 
-**Card (when asked, or unasked only after a bracketed Show line):** none; if the user asks to see the price alongside, `ShowPriceChart`.
+**Card:** none; if the user asks to see the price alongside, `ShowPriceChart`.

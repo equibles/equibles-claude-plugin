@@ -39,4 +39,4 @@ Sources: release, transcript, Equibles links and dates.
 - Attribute quotes to the speaker and role the tool names; never guess or correct a name.
 - If a piece isn't available yet (transcript pending, brief not approved, quarter not yet filed), say what is missing.
 
-**Card (when asked, or unasked only after a bracketed Show line):** only if the user wants to hear or read the call: `ShowEarningsCall` for that quarter.
+**Card:** none by default. If the user wants to hear or read the call, `ShowEarningsCall` for that quarter.

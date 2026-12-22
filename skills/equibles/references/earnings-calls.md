@@ -29,4 +29,4 @@ Read [the Equibles MCP contract](mcp-contract.md). Separate what management said
 
 Lead with the answer (what management said about the topic, or the call in three bullets), then the evidence: quotes with speaker, role, call date and turn or line, the analysts and firms that pressed on it, and tone against the prior call when relevant.
 
-**Card (when asked, or unasked only after a bracketed Show line):** when the user wants to read, hear or open the call, draw `ShowEarningsCall` with the same ticker and fiscal period (the event and transcript answers name it). For the deck, `ShowSlideDeck` with the event id. A summary request stays text.
+**Card:** `ShowEarningsCall` when the user wants to read, hear or open the call, with the ticker and fiscal period or the `eventId`; `ShowSlideDeck` with the same arguments for the deck. Both return details, not text, so a summary or a quote still comes from the tools above and needs no card.

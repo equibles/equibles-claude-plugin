@@ -4,10 +4,10 @@ Read [the Equibles MCP contract](mcp-contract.md). Honor the requested statement
 
 ## Fetch
 
-- **One whole statement for one period:** `GetFinancialStatement` with `statement` (`income`, `balance` or `cashflow`), `year` and `period` (`FY` or `Q1` to `Q4`). Omit both for the latest period with data.
-- **One line over time:** `GetFinancialFact` with the `concept` alias and `fiscalPeriod: FY` for annual history or a quarter for that quarter's series. One call returns the whole series (up to `maxResults`, newest first). Common aliases: `revenue`, `gross-profit`, `operating-income`, `net-income`, `eps-diluted`, `operating-cash-flow`, `capital-expenditures`, `share-based-compensation`, `weighted-average-shares-diluted`, `cash`, `long-term-debt`, `stockholders-equity`. An unknown alias is answered with every supported one.
-- **One line across companies:** `CompareFinancialFact` with up to 25 `tickers`, the `concept` and `fiscalYear`. Use `basis: calendar` when the user means a calendar year and fiscal year ends differ.
-- **Several lines over several years:** call `GetFinancialFact` once per line in parallel. Never pull one statement per year to build a series.
+- **One whole statement for one period:** `ShowFinancialStatement` with `statement` (`income`, `balance` or `cashflow`), `year` and `period` (`FY` or `Q1` to `Q4`). Omit both for the latest period with data.
+- **One line over time:** `ShowFinancialMetric` with one ticker in `tickers`, the `concept` alias and `fiscalPeriod: FY` for annual history or a quarter for that quarter's series. One call returns the series (newest 40 periods unless `maxResults` says otherwise). Common aliases: `revenue`, `gross-profit`, `operating-income`, `net-income`, `eps-diluted`, `operating-cash-flow`, `capital-expenditures`, `share-based-compensation`, `weighted-average-shares-diluted`, `cash`, `long-term-debt`, `stockholders-equity`. An unknown alias is answered with every supported one.
+- **One line across companies:** `ShowFinancialMetric` with up to 25 `tickers`, the `concept` and `fiscalYear` (required here). Use `basis: calendar` when the user means a calendar year and fiscal year ends differ.
+- **Several lines over several years:** call `GetFinancialFact` once per line in parallel, after the Show tool for the main one. Never pull one statement per year to build a series.
 - **What was known at the time:** `asOriginallyReported: true` returns the first filed value instead of the latest restatement.
 - **Segment or product lines:** these are not in the statements; use [segments and KPIs](segments-and-kpis.md).
 
@@ -23,4 +23,4 @@ Read [the Equibles MCP contract](mcp-contract.md). Honor the requested statement
 
 State the company, statement or line, period type, fiscal-year convention, currency and unit. Sort periods oldest to newest in tables, flag restated, derived and preliminary values, and keep missing values blank rather than zero. For an export, return exactly the requested columns and every requested row.
 
-**Card (when asked, or unasked only after a bracketed Show line):** when the user asks to see the statement, `ShowFinancialStatement` with the same ticker, statement and period; for one line as a chart or across companies, `ShowFinancialMetric` with the same tickers and concept. Follow the bracketed pointer in the data answer.
+**Card (first call):** `ShowFinancialStatement` for one statement, `ShowFinancialMetric` for one line over time or across companies. For several lines or statements, the one the question is mainly about.

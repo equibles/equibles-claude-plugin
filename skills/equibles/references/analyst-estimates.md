@@ -4,9 +4,9 @@ Read [the Equibles MCP contract](mcp-contract.md). Report what analysts expect, 
 
 ## Fetch
 
-1. `GetAnalystEstimates` with no filters: every metric and period the source carries (revenue, EPS, segment and operating metrics), with mean, median, range and analyst count labels, accounting basis, and publication dates. The answer states whether the company published this consensus itself or it was compiled; carry that through.
-2. Narrow with the exact labels the first answer printed: `metric`, `period`, `dimensions`. Page observations with `limit` and `offset`.
-3. **How it moved:** the answer lists snapshot history in pages of 10 (`snapshotOffset` for older pages). Read an older snapshot with `snapshotId`, or the one in force at a moment with `asOf` (ISO-8601 UTC, for example the start of a release day).
+1. `ShowAnalystEstimates` with only the `ticker`: every metric and period the source carries (revenue, EPS, segment and operating metrics), with mean, median, range and analyst count labels, accounting basis, and publication dates. The answer states whether the company published this consensus itself or it was compiled; carry that through.
+2. A narrower question takes `metric`, `period` or `dimensions` by the exact labels an answer printed. For more than its 100 rows, page `GetAnalystEstimates` with `limit` and `offset`.
+3. **How it moved:** the answer lists snapshot history in pages of 10 (`GetAnalystEstimates` with `snapshotOffset` for older pages). Read an older snapshot through `GetAnalystEstimates` with `snapshotId`, or the one in force at a moment with `asOf` (ISO-8601 UTC, for example the start of a release day).
 4. Context, when asked: `GetGuidance` for management's range on the same metric and basis; `GetValuationMultiples` for the forward P/E the consensus implies.
 
 ## Read
@@ -21,4 +21,4 @@ Read [the Equibles MCP contract](mcp-contract.md). Report what analysts expect, 
 
 A table of the requested metrics by period (mean, low to high, count, basis, snapshot date), then revisions over the requested window with dates, and the guidance comparison if fetched.
 
-**Card:** none.
+**Card (first call):** `ShowAnalystEstimates` with the ticker and the filters above. For several tickers side by side, `GetAnalystEstimates` with `view: summary` and no card.

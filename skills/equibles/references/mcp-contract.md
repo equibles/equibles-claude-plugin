@@ -53,15 +53,16 @@ Some datasets need a paid Equibles plan (for example supply-chain relationships,
 - Never build source links yourself, and never link to another site for a document Equibles returned. If Equibles holds no copy, say so.
 - Separate four things in every answer: reported facts, your calculations from them, assumptions, and your judgment.
 
-## Draw a card only when it is the answer
+## Start with the Show tool
 
-Some data answers end with a bracketed line naming a `Show...` tool. It appears only in clients that can draw interactive cards.
+A `Show...` tool returns its data tool's rows and draws an interactive card for the user, in one call.
 
-- **Asked:** when the user asks to see, show, chart, plot, draw or open something, or to read or hear a call, call the matching Show tool even without a bracketed line. The server answers in text where the client can't draw. A question about the data (how a stock did, what options imply) is not a request for a card.
-- **Unasked:** draw a card the user didn't ask for only when a data answer ended with a bracketed line naming that Show tool, and one chart or table is itself the answer (how a stock has done, who holds it, what a fund owns, a screen's matches, an option chain, a valuation against its own history, a call to read or hear). Use the arguments the line gives.
-- No bracketed line and no request: no card, even where a workflow names one. Answer in text and tables, and don't mention cards or what the client can't draw.
-- Say the user sees a card only when the Show answer states it without an "if"; otherwise give the figures in text and say the chart couldn't be drawn here.
-- At most one card per answer. Never call a Show tool to collect data for your own analysis, and never instead of the text answer: write the answer, then draw the card.
+- **First call:** when the question is mainly about one stock, fund, economic series, screen or filing, call the matching Show tool instead of the data tool, and don't call the data tool for the same rows. The workflow's **Card** line names it, or says none.
+- **Data tools** serve further subjects, several tickers, later pages, an argument the Show tool doesn't take, and figures that only feed a calculation.
+- **What comes back:** the same rows; a series over 60 rows comes back as its newest 60 with key figures, and says so (`maxResults`, where offered, returns that many instead). `ShowStockSnapshot` returns key figures only.
+- `ShowEarningsCall`, `ShowFiling` and `ShowSlideDeck` open a call, filing or deck and return its details, not its text. Use them when the user wants to read, hear or open it; the text comes from the document tools.
+- **One card per answer,** for its main subject, even when the answer covers more. Comment on the card and never redraw its rows as a table, even where a workflow's output shows one. A bracketed line naming a Show tool at the end of a data answer matters only if that is the main subject and no card is drawn yet.
+- Say the user sees a card only when the Show answer states it without an "if". Otherwise the rows came as text: answer with them in text and tables, and if the user asked for a chart, say it couldn't be drawn here.
 - `ShowUsageLimit` is also a plain answer about the daily allowance; the budget rule above decides when to call it.
 
 ## Errors and feedback

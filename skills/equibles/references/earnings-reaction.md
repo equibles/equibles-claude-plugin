@@ -22,4 +22,4 @@ Read [the Equibles MCP contract](mcp-contract.md). The price move is the market'
 
 Default: the latest print plus a four-quarter table (date, revenue and EPS against consensus, reaction) and a two-sentence read. Expand to 8 to 12 quarters with drift statistics only when the user asks how the stock usually trades.
 
-**Card (when asked, or unasked only after a bracketed Show line):** none by default; `ShowPriceChart` around one print if the user asks to see it.
+**Card:** none by default, because the prices feed a calculation; `ShowPriceChart` around one print if the user asks to see it.

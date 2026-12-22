@@ -25,11 +25,11 @@
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",
   "name": "app-6a64122eab2c8191ba139220db8963ef",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "The Equibles research skill now reads every event transcript, conferences and investor days included, through the one transcript tool by event id. The MCP connection is unchanged."
+        "release_notes": "The Equibles research skill now starts with the Show tool that matches the question, which returns the data and draws its card in one call. The MCP connection is unchanged."
       }
     }
   }

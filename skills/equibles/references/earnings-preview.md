@@ -36,4 +36,4 @@ Sources: Equibles links and dates.
 - Quotes are verbatim from the brief or transcript.
 - Frame expectations, not outcomes: no beat or miss prediction.
 
-**Card (when asked, or unasked only after a bracketed Show line):** none by default. If the user asks to see the options positioning, `ShowOptionChain` for the post-report expiration (the term-structure answer names it).
+**Card:** none by default. If the user asks to see the options positioning, `ShowOptionChain` for the post-report expiration in place of the term structure.

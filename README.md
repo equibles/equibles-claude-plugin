@@ -65,7 +65,7 @@ Sector-specific measures and multiples (banks, insurers, REITs, utilities, energ
 
 In Claude Code, run it directly (`/equibles:equibles earnings preview for NVDA`) or just ask a question. In Codex, `$equibles`.
 
-Each workflow keeps tool calls to what the question needs. A snapshot takes about seven calls; a full investment memo takes 35 to 50, which matters on the Equibles Free plan (100 requests a day). Some datasets (supply-chain relationships, option data) need a paid Equibles plan; the workflows say so and carry on without them.
+Each workflow keeps tool calls to what the question needs. A snapshot takes about five calls; a full investment memo takes 35 to 50, which matters on the Equibles Free plan (100 requests a day). Some datasets (supply-chain relationships, option data) need a paid Equibles plan; the workflows say so and carry on without them.
 
 ## What it connects to
 

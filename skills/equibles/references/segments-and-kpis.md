@@ -20,4 +20,4 @@ Read [the Equibles MCP contract](mcp-contract.md). Explain what drives the busin
 
 Explain the drivers first in two or three sentences, then a table per axis (latest year and the trend), the mix shift, segment growth and margins where reported, and the KPI trends with their source quotes. Note discontinued or redefined segments.
 
-**Card (when asked, or unasked only after a bracketed Show line):** none of its own. If the user wants one line charted across years, `ShowFinancialMetric` for that consolidated line.
+**Card:** none for segments and KPIs. When the question is one consolidated line across years, `ShowFinancialMetric` is the first call ([financials pull](financials-pull.md)).
