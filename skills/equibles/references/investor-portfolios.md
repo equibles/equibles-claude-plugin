@@ -10,7 +10,7 @@ Read [the Equibles MCP contract](mcp-contract.md). Answer what an investor holds
 
 ## Fetch by question
 
-- **The book:** `GetInstitutionSummary` (13F value, position count, concentration, turnover, profile) and `ShowInstitutionPortfolio` with the `institutionName` (positions by size, `maxResults` up to 500; `GetInstitutionPortfolio` for later pages).
+- **The book:** `GetInstitutionSummary` (13F value, position count, concentration, turnover, profile) and `ShowInstitutionPortfolio` with the `institutionName` (positions by size, `maxResults` up to 500; `GetInstitutionPortfolio` for later pages, a second investor or beside another subject).
 - **The tilt:** `GetInstitutionSectorAllocation` (`groupBy: sector` or industry); `GetInstitutionStyleHistory` for style, turnover and horizon bands over time.
 - **The latest moves:** `GetInstitutionQuarterlyActivity` (initiated, increased, reduced, exited; `bucket` for one).
 - **Activist stakes:** `GetInstitutionBeneficialOwnership` for the 13D and 13G stakes it has disclosed, with a 13D's stated purpose.

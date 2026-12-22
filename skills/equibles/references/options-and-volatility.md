@@ -13,7 +13,7 @@ Read [the Equibles MCP contract](mcp-contract.md). Option data needs a paid Equi
 - **One contract:** `GetOptionContract` by OCC symbol (greeks, quote where entitled); `GetOptionContractHistory` for its bars; `GetOptionTrades` for its tape.
 - **A past session:** `GetOptionChainSession` for how a chain traded on a date.
 - **A strategy:** `AnalyzeOptionStrategy` with one to four legs (OCC symbol, side, quantity): net debit or credit, payoff, breakevens and position greeks.
-- **Market sentiment:** `GetPutCallRatios` (`type` Total, Equity, Index, Vix, Etp) and `ShowPriceChart` with symbol `VIX`.
+- **Market sentiment:** `GetPutCallRatios` (`type` Total, Equity, Index, Vix, Etp) and `GetVixHistory`.
 
 ## Read
 
@@ -27,4 +27,4 @@ Read [the Equibles MCP contract](mcp-contract.md). Option data needs a paid Equi
 
 Lead with the answer (the expected move, whether IV is rich or cheap against its history, what a strategy pays off), then the supporting table and its timestamps.
 
-**Card (first call):** `ShowOptionChain` with the ticker and the expiration the question is about. For several expirations, the one the question is about; none for a strategy, one contract or market sentiment.
+**Card (first call):** `ShowOptionChain` with the ticker and the expiration the question is about. For several expirations, the one the question is about; none for a strategy, one contract or market sentiment (a question about the VIX itself starts with `ShowPriceChart`, symbol `VIX`).

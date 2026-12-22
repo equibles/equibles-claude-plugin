@@ -61,7 +61,7 @@ A `Show...` tool returns its data tool's rows and draws an interactive card for 
 - **Data tools** serve further subjects, several tickers, later pages, an argument the Show tool doesn't take, and figures that only feed a calculation.
 - **What comes back:** the same rows; a series over 60 rows comes back as its newest 60 with key figures, and says so (`maxResults`, where offered, returns that many instead). `ShowStockSnapshot` returns key figures only.
 - `ShowEarningsCall`, `ShowFiling` and `ShowSlideDeck` open a call, filing or deck and return its details, not its text. Use them when the user wants to read, hear or open it; the text comes from the document tools.
-- **One card per answer,** for its main subject, even when the answer covers more. Comment on the card and never redraw its rows as a table, even where a workflow's output shows one. A bracketed line naming a Show tool at the end of a data answer matters only if that is the main subject and no card is drawn yet.
+- **One card per answer,** for its main subject, even when the answer covers more. Comment on the card and never redraw its rows as a table, even where a workflow's output shows one. A second Show call draws a second card, so every other step uses its data tool, whatever a bracketed line at the end of an answer offers.
 - Say the user sees a card only when the Show answer states it without an "if". Otherwise the rows came as text: answer with them in text and tables, and if the user asked for a chart, say it couldn't be drawn here.
 - `ShowUsageLimit` is also a plain answer about the daily allowance; the budget rule above decides when to call it.
 

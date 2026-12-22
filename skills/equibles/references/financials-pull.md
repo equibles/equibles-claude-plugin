@@ -4,9 +4,9 @@ Read [the Equibles MCP contract](mcp-contract.md). Honor the requested statement
 
 ## Fetch
 
-- **One whole statement for one period:** `ShowFinancialStatement` with `statement` (`income`, `balance` or `cashflow`), `year` and `period` (`FY` or `Q1` to `Q4`). Omit both for the latest period with data.
+- **One whole statement for one period:** `ShowFinancialStatement` with `statement` (`income`, `balance` or `cashflow`), `year` and `period` (`FY` or `Q1` to `Q4`). Omit both for the latest period with data. `GetFinancialStatement` takes the same arguments for a second statement or period.
 - **One line over time:** `ShowFinancialMetric` with one ticker in `tickers`, the `concept` alias and `fiscalPeriod: FY` for annual history or a quarter for that quarter's series. One call returns the series (newest 40 periods unless `maxResults` says otherwise). Common aliases: `revenue`, `gross-profit`, `operating-income`, `net-income`, `eps-diluted`, `operating-cash-flow`, `capital-expenditures`, `share-based-compensation`, `weighted-average-shares-diluted`, `cash`, `long-term-debt`, `stockholders-equity`. An unknown alias is answered with every supported one.
-- **One line across companies:** `ShowFinancialMetric` with up to 25 `tickers`, the `concept` and `fiscalYear` (required here). Use `basis: calendar` when the user means a calendar year and fiscal year ends differ.
+- **One line across companies:** `ShowFinancialMetric` (`CompareFinancialFact` beside another card) with up to 25 `tickers`, the `concept` and `fiscalYear` (required here). Use `basis: calendar` when the user means a calendar year and fiscal year ends differ.
 - **Several lines over several years:** call `GetFinancialFact` once per line in parallel, after the Show tool for the main one. Never pull one statement per year to build a series.
 - **What was known at the time:** `asOriginallyReported: true` returns the first filed value instead of the latest restatement.
 - **Segment or product lines:** these are not in the statements; use [segments and KPIs](segments-and-kpis.md).

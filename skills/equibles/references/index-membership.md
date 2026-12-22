@@ -9,7 +9,7 @@ Read [the Equibles MCP contract](mcp-contract.md). Answer what an index holds, w
 - **What changed:** `GetIndexChanges`: joins and exits, each dated to the window between two holdings reports of the tracking fund, not to the announcement.
 - **Likely additions and exits:** `GetIndexForecast` applies the index's published entry rules and lists candidates with rule-by-rule evidence. For the S&P indexes these are screens, because a committee decides; the S&P 500 adds estimated 90-day join and exit probabilities. Russell and Nasdaq-100 follow mechanical rules more closely.
 - **The money involved:** `GetIndexFundFlows` for the tracking fund's flows and what it bought and sold at the last rebalance.
-- **Members by a criterion:** `ShowScreenerResults` with `index` plus any bound or `formula` in its `filters`.
+- **Members by a criterion:** `ShowScreenerResults` when it is the question (`ScreenStocks` beside the constituents or a forecast) with `index` plus any bound or `formula` in its `filters`. Keep a long result and shortlist from its top.
 
 ## Read
 

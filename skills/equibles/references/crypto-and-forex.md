@@ -5,7 +5,7 @@ Read [the Equibles MCP contract](mcp-contract.md). Coins and currency pairs, pri
 ## Fetch by question
 
 - **Latest price:** `GetCryptoQuote` with up to 25 coin `symbols` (`BTC` here is Bitcoin, never a stock ticker); `GetForexQuote` with up to 25 `pairs` (`EUR/USD`).
-- **History:** `ShowPriceChart` with `market` set to `crypto` (`symbol: BTC`) or `forex` (`symbol: EUR/USD`) and dates (daily candles, UTC days, weekends included). For further symbols or a conversion, `GetCryptoPrices` or `GetForexPrices` with `maxResults` up to 500.
+- **History:** `ShowPriceChart` with `market` set to `crypto` (`symbol: BTC`) or `forex` (`symbol: EUR/USD`) and dates (daily candles, UTC days, weekends included). For further symbols, a conversion or beside another subject, `GetCryptoPrices` or `GetForexPrices` with `maxResults` up to 500.
 - **Intraday:** the same chart with an intraday `interval` (`1min` to `240min`), around the clock.
 - **Technicals:** the same daily chart with the same `indicators` ids as for stocks, such as `rsi, sma(50), macd`; `ListTechnicalIndicators` names them all. Values come from finished UTC days. A pair is refused the indicators that read volume (`obv`, `mfi`, `vwma` and the like).
 - **What's covered:** `ListCryptoAssets` (symbols only: no names, market caps or supply) and `ListForexPairs` (`currency` to filter).

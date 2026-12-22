@@ -19,7 +19,11 @@ Read [the Equibles MCP contract](mcp-contract.md). A screen is a hypothesis writ
    - Other markets: `market` with country codes (`GB,FR`, `JP`, `CA`) or `all`. A watchlist: `tickers` (up to 200).
 3. **Keep the junk out** unless the user wants it: a liquidity floor (`minDollarVolume`, for example 5000000), a size floor (`minMarketCap`), and `minNetIncome: 0` when "quality" or "profitable" is implied. A stock missing a filtered metric is excluded, which silently drops loss-makers from any P/E filter; say so.
 4. **Order and show.** `sortBy` the metric the idea is about, and `columns` (up to 12) for the numbers behind each criterion.
-5. **Read the result before presenting it.** Over about 40 matches: tighten the weakest threshold and say so. Under 5: relax one and say which. Run a changed screen with `ScreenStocks`, so the answer keeps one card, and say that the card shows the first thresholds. Check outliers you plan to highlight (a P/E of 2 after a one-time gain, a yield before a cut, an ROIC of several hundred percent on a tiny capital base) with `GetValuationMultiples` or `GetFinancialFact`, or add an upper bound.
+5. **Read the result before presenting it.**
+   - **The Show answer says the user sees the card:** that screen is the answer, however many matched. Don't run a narrower one: the card would show a different list from your text. Give the full count and shortlist from its top rows.
+   - **The rows came as text and over about 40 matched:** tighten the weakest threshold with `ScreenStocks` and say so.
+   - **Under 5 matched:** relax one threshold with `ScreenStocks` and say which; if a card is on screen, say that it shows the first thresholds.
+   - Check outliers you plan to highlight (a P/E of 2 after a one-time gain, a yield before a cut, an ROIC of several hundred percent on a tiny capital base) with `GetValuationMultiples` or `GetFinancialFact`, or add an upper bound.
 6. **Shortlist** the top 5 to 10. For the two or three most interesting, one line each from `GetEarningsBrief` or `GetStockProfile`, and offer the next step by name (snapshot, comparison, memo).
 
 Ready-made rankings save a screen: `GetShortSqueezeScores`, `GetInsiderSentimentScores` (`clusterBuysOnly`), `GetMarketWide13FActivity`, `GetMostHeldStocks`, `GetIndexForecast`, `GetMarketWideCongressionalActivity`.

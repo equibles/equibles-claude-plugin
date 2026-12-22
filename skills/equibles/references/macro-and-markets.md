@@ -8,7 +8,7 @@ Read [the Equibles MCP contract](mcp-contract.md). Answer with the series as pub
 - **One series over time:** `SearchEconomicIndicators` to find the series id (rates, inflation, jobs, GDP, housing, market indicators; US and Canadian), then `ShowEconomicChart` with `seriesId`, dates and `transform: yoy` for year-over-year change (in points for a series already in percent; `CPIAUCSL` for inflation). `GetEconomicIndicator` takes the same arguments for further series.
 - **The yield curve:** the Treasury series for each tenor, or the spread series (for example 10-year minus 2-year), from the same tools.
 - **What's coming:** `GetEconomicCalendar` with dates, `minImportance: high` for the market movers (CPI, PPI, jobs report, GDP, FOMC) and `country`.
-- **Fear gauge:** `ShowPriceChart` with symbol `VIX`; `GetPutCallRatios` for options sentiment.
+- **Fear gauge:** `ShowPriceChart` with symbol `VIX` when it is the question, `GetVixHistory` beside another series; `GetPutCallRatios` for options sentiment.
 - **Futures positioning:** `SearchCftcMarkets` to find a contract, `GetCftcPositioning` for its commercial and non-commercial positions over time, `GetLatestCftcPositioning` with `category` for the latest snapshot across contracts.
 - **Is the market open:** `GetMarketStatus`; `GetMarketHolidayCalendar` for holidays and early closes.
 - **Market breadth and moves:** `ScreenStocks` with an `index` and sort keys such as `change30d`; index ETFs (`SPY`, `QQQ`, `IWM`) in [price and returns](price-and-returns.md).
