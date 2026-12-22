@@ -27,4 +27,4 @@ Read [the Equibles MCP contract](mcp-contract.md) and the [industry lens](indust
 
 A one-paragraph story of the industry, the landscape table, two or three dynamics that decide winners with evidence and quotes, leaders and laggards, and the universe definition with omissions.
 
-**Card (when asked, or unasked only after a bracketed Show line):** if the user asks to see the landscape table, `ShowScreenerResults` with the ranking call's arguments.
+**Card:** none by default. If the user asks to see the landscape table, `ShowScreenerResults` with the arguments of the ranking call as its `filters`, in place of that call, once the universe is settled, so the card holds the companies the answer ranks.

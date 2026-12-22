@@ -28,4 +28,4 @@ Lead with actionable changes ranked by severity, each with the trigger, before a
 
 If the user wants a page to reopen every morning and the client can build one, produce a self-contained dashboard from the same data, sorted by attention level.
 
-**Card (when asked, or unasked only after a bracketed Show line):** none by default; the user's list is a screen, so `ShowScreenerResults` with the light-pass arguments if they ask to see it.
+**Card:** none by default. If the user asks to see the list, `ShowScreenerResults` with the light-pass arguments as its `filters`, in place of `ScreenStocks`. The card holds the whole list; the text says which names are flagged.

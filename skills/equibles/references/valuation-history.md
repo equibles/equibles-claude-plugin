@@ -4,7 +4,7 @@ Read [the Equibles MCP contract](mcp-contract.md). Answer "is it cheap against i
 
 ## Fetch
 
-1. `GetValuationMultiplesHistory`: up to about ten years of quarterly EV/Revenue, EV/EBIT, EV/EBITDA, P/E, Price/Sales and Price/Book (P/FFO and P/AFFO for REITs), each recomputed at its filing date from the facts filed by then.
+1. `ShowValuationHistory`: up to about ten years of quarterly EV/Revenue, EV/EBIT, EV/EBITDA, P/E, Price/Sales and Price/Book (P/FFO and P/AFFO for REITs), each recomputed at its filing date from the facts filed by then.
 2. `GetValuationMultiples` for today's reading and the peer median and quartiles, when the user wants both views.
 3. Peers' own histories only when asked: for up to five peers, `ScreenStocks` with `tickers` and `columns: pe, peavg3, peavg5, evebitda, evebitdaavg5, evrevenue, evrevenueavg5` gives today against each company's 3- and 5-year averages in one call.
 
@@ -23,4 +23,4 @@ Read [the Equibles MCP contract](mcp-contract.md). Answer "is it cheap against i
 ```
 Then a short table (today, last report, 3- and 5-year averages, low, high), one or two sentences on what changed in the business over the window, and the peer context if fetched.
 
-**Card (when asked, or unasked only after a bracketed Show line):** draw `ShowValuationHistory` with the same ticker. This card is usually the answer to "valuation against its own history"; the history answer names it.
+**Card (first call):** `ShowValuationHistory` with the ticker.

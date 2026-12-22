@@ -32,4 +32,4 @@ US-only tools (13F, Form 4, FINRA shorts, most options) answer a non-US symbol s
 
 ## Output
 
-Name the listing and currency up front ("ASML Holding, XAMS:ASML, in EUR"), then follow the matching workflow for the question, noting which local sources answered.
+Name the listing and currency up front ("ASML Holding, XAMS:ASML, in EUR"), then follow the matching workflow for the question, noting which local sources answered. Its Show tool takes the `MIC:TICKER` too, except the 13F ones; `ShowInsiderTransactions` draws no card for it and answers with the local register as text.

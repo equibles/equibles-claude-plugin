@@ -10,7 +10,7 @@ Read [the Equibles MCP contract](mcp-contract.md). Answer what an investor holds
 
 ## Fetch by question
 
-- **The book:** `GetInstitutionSummary` (13F value, position count, concentration, turnover, profile) and `GetInstitutionPortfolio` (positions by size, `maxResults` up to 500).
+- **The book:** `GetInstitutionSummary` (13F value, position count, concentration, turnover, profile) and `ShowInstitutionPortfolio` with the `institutionName` (positions by size, `maxResults` up to 500; `GetInstitutionPortfolio` for later pages, a second investor or beside another subject).
 - **The tilt:** `GetInstitutionSectorAllocation` (`groupBy: sector` or industry); `GetInstitutionStyleHistory` for style, turnover and horizon bands over time.
 - **The latest moves:** `GetInstitutionQuarterlyActivity` (initiated, increased, reduced, exited; `bucket` for one).
 - **Activist stakes:** `GetInstitutionBeneficialOwnership` for the 13D and 13G stakes it has disclosed, with a 13D's stated purpose.
@@ -30,4 +30,4 @@ Read [the Equibles MCP contract](mcp-contract.md). Answer what an investor holds
 
 The book in brief (value, positions, top 10 weight, tilt), the quarter's five largest moves each way with share changes, then the comparison or backtest if asked, and the limits.
 
-**Card (when asked, or unasked only after a bracketed Show line):** "what does X own" is answered by `ShowInstitutionPortfolio` with the same institution (the portfolio answer names it).
+**Card (first call):** `ShowInstitutionPortfolio` for "what does X own". None for the quarter's moves, an overlap or a backtest.

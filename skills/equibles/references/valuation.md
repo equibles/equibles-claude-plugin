@@ -33,4 +33,4 @@ If the user doesn't say, use reverse DCF plus multiples and offer the rest.
 
 Lead with the range or the implied expectation ("the price assumes about 14% annual revenue growth for ten years at today's margins, against 9% over the last five and 11% consensus for the next two"), then the assumptions table, the sensitivity table and the sources. No price target of your own presented as a recommendation: present values as the output of stated assumptions.
 
-**Card (when asked, or unasked only after a bracketed Show line):** none; `ShowValuationHistory` only if the user asks to see the multiple's history.
+**Card:** none; the figures feed a model. If the question is the multiple's own history, `ShowValuationHistory` ([valuation history](valuation-history.md)).

@@ -35,4 +35,4 @@ Sources: Equibles links and fiscal periods.
 - A debt instrument with no stated maturity or rate reads "not stated" in the ladder, never silently dropped.
 - "Not reported" when the company doesn't disclose an item.
 
-**Card (when asked, or unasked only after a bracketed Show line):** none by default; `ShowValuationHistory` only if the user asks to see the valuation history.
+**Card:** none by default; the figures feed the analysis. If the user asks to see the valuation history, `ShowValuationHistory` in place of its data tool in step 6.
