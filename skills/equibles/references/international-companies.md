@@ -17,18 +17,18 @@ Read [the Equibles MCP contract](mcp-contract.md). Equibles covers listings acro
 | Valuation | `GetValuationMultiples`, `GetValuationMultiplesHistory` (P/E only for companies no US exchange lists) |
 | Screening | `ScreenStocks` with `market` (`GB,FR`, `JP`, `CA`, `CN,HK`, `all`) |
 | Live quotes | `GetLiveQuote` for Canadian, Euronext, NSE and BSE listings |
-| Filings lists | `GetCanadianFilings` (SEDAR+), `GetBrazilianFilings` (B3) |
+| Filings lists | `ListFilings` (adds the covered register: SEDAR+ for Canada, CVM for Brazil) |
 | Filing text | `SearchDocuments` with the `MIC:TICKER` for the annual reports and foreign-filer reports Equibles holds |
 | Calls, guidance, estimates, KPIs, debt, supply chain | the same tools as US companies, with `MIC:TICKER` |
-| Insiders | `GetCanadianInsiderTransactions` (SEDI), `GetEuropeanDirectorTransactions` (Sweden today), `GetBrazilianInsiderTrading` (monthly totals by body) |
-| Board and management pay | `GetBrazilianManagement` (B3); elsewhere, the annual report through `SearchDocuments` |
-| Major holders | `GetMajorShareholdings` (UK, France, Netherlands, Spain, Japan and others), `GetBrazilianShareholders` |
-| Short positions | `GetEuropeanShortPositions`, `GetCanadianShortPositions` |
-| Funds holding it | `GetEuropeanFundHoldings`, `GetCanadianFundHoldings`, `GetBrazilianFundHoldings` |
+| Insiders | `GetInsiderTransactions` (Canada, Sweden, Brazil and other covered regimes; `monthlyTotals: true` for Brazil's monthly totals by body) |
+| Board and management pay | `GetExecutiveCompensation` for a B3 listing (`BVMF:VALE3`; pay per body, never per person); elsewhere, the annual report through `SearchDocuments` |
+| Major holders | `GetBeneficialOwnership` (major-holding notifications in the UK, France, Netherlands, Spain, Japan and others; for Brazil also the shareholders a company states) |
+| Short positions | `GetShortInterest` for the totals regulators publish (Canada, Norway, Sweden); `GetShortPositionDisclosures` for the positions named holders disclosed to European registers |
+| Funds holding it | `GetFundsHoldingStock` (each fund regime in its own section) |
 | Government contracts | `GetGovernmentContracts` with `country: CA` for Canada |
 | Options | `GetOptionChain` and related tools for TSX, TSXV and NSE where they say so |
 
-US-only tools (13F, Form 4, FINRA shorts, most options) answer a non-US symbol saying so. A foreign company with a US listing (an ADR or a direct listing) has both sets: US ownership and short data on the US ticker, home-market disclosures on the `MIC:TICKER`.
+The tools above take the `MIC:TICKER` and read that listing's own regimes, saying so where none is covered. US-only tools (13F, daily short volume, most options) answer a non-US symbol saying so. A foreign company with a US listing (an ADR or a direct listing) has both sets: US ownership and short data on the US ticker, home-market disclosures on the `MIC:TICKER`.
 
 ## Output
 

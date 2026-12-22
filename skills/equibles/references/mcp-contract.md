@@ -14,7 +14,7 @@ Read this before the first Equibles call of a conversation. Every workflow assum
 - A US listing is a bare ticker (`AAPL`, `BRK-B`). Any other listing is `MIC:TICKER` (`XPAR:AIR`, `XTSE:RY`, `BVMF:WEGE3`, `XTKS:9983`).
 - For a company name, an ISIN, a non-US company or an ambiguous symbol, call `SearchListings` once and take the symbol it returns. Never build a `MIC:` code yourself; `ListExchanges` lists the codes.
 - Reuse a symbol already established in the conversation. A retired ticker answers for the company that retired it, marked delisted.
-- Some tools cover US listings only (13F ownership, Form 4 insiders, FINRA short data, most options). They answer a non-US symbol saying so; [international companies](international-companies.md) lists the local equivalents.
+- Some tools cover US listings only (13F ownership, daily short volume, most options) and answer a non-US symbol saying so. Insider, short-interest, major-holder and fund tools read a `MIC:TICKER` under its own country's rules; [international companies](international-companies.md) lists them.
 
 ## Spend calls like they cost money
 
