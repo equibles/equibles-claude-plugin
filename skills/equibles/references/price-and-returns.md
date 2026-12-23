@@ -20,6 +20,7 @@ Read [the Equibles MCP contract](mcp-contract.md). Answer how a stock has traded
 - Annualize only periods longer than a year, and say so.
 - A non-US listing is in its trading currency. Convert with [crypto and forex](crypto-and-forex.md) rates only if asked, and state the rate's date.
 - Volume on the latest session may still be settling.
+- A listing outside the US can have a close newer than its newest full daily bar: the `Newer closes` rows of `GetLatestClosingPrices`, and the close `ShowStockSnapshot` leads with. Report it as the latest close with its date; open, high, low, volume and the 52-week range come from the older full bar, so date them separately.
 
 ## Output
 
