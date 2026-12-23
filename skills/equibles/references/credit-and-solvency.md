@@ -6,7 +6,7 @@ Equibles carries what most data sources don't: each note, loan and facility with
 
 ## Fetch
 
-1. `GetDebtProfile`: reported debt balances, total debt history and every identified instrument with its id. Page with `maxResults` and `offset` for large issuers.
+1. `GetDebtProfile`: reported debt balances, total debt history and every identified instrument with its id. Page with `maxResults` and `offset` for large issuers. Quote a **Last reported borrowing** with its own date. Keep it separate from current balances and exclude it from their total. A missing borrowing amount does not establish repayment.
 2. `GetDebtInstrument` with the `instrumentId` for the largest or nearest-maturing instruments: balances over time, verified covenant bullets with exact quotes, and the governing documents.
 3. Leverage and coverage inputs: `ScreenStocks` with `tickers: [TICKER]` and `columns: netdebtebitda, debtequity, interestcoverage, currentratio, quickratio, totaldebt, cash, fcf, ebitda`; `GetFinancialFact` with `fiscalPeriod: FY` for `interest-expense`, `operating-income`, `depreciation-and-amortization`, `operating-cash-flow` and `capital-expenditures` for the trend.
 4. `GetGoingConcernStatus` for small, loss-making or stressed issuers: whether the latest examined filing states substantial doubt about continuing as a going concern, with the verbatim disclosure and when doubt appeared or cleared.
