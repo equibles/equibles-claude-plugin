@@ -1,0 +1,29 @@
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: plugin
+          fetch-depth: 2
+      # The checks and the test cases live on their own branch, so the published plugin does not carry them.
+      - uses: actions/checkout@v5
+        with:
+          ref: evals
+          path: checks
+      # Merging a version change releases it, so only that pull request needs one version and a recorded test run.
+      - run: |
+          if git -C plugin diff HEAD^1 HEAD -- .claude-plugin .codex-plugin | grep -q '^[+-] *"version"'; then
+            python3 -I checks/release.py check plugin
+          else
+            python3 -I checks/release.py lint plugin
+          fi
