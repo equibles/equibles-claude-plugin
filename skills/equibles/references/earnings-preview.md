@@ -6,7 +6,7 @@ Read [the Equibles MCP contract](mcp-contract.md). A good preview answers three 
 
 1. **Date and quarter.** `GetUpcomingInvestorEvents` with `eventType: EarningsCall`: date, time, webcast, or a projected date marked as such. If nothing is scheduled, name the quarter expected next from the last report.
 2. **The consensus bar.** `GetAnalystEstimates`: revenue, EPS and any segment or operating metrics for the quarter and the fiscal year, with mean, range, analyst count, the EPS basis in parentheses, the kind of consensus the answer names, and the snapshot date. For how the bar moved into the print, read the snapshot history (see [analyst estimates](analyst-estimates.md)).
-3. **Management's bar and its record.** `GetGuidance`: the range for the quarter and year about to be reported, its basis and source release, and the verdict against past guidance. Count beats of the top of the range over the closed periods with a verdict; one without has none on purpose, so never score it by hand. A company that states no guidance says so in the coverage notes; say it plainly.
+3. **Management's bar and its record.** `GetGuidance`: the range for the quarter and year about to be reported, its basis and source release, and the verdict against past guidance. Use the [guidance track record](guidance-track-record.md) rules for the historical tally. A company that states no guidance says so in the coverage notes; say it plainly.
    Put guidance next to consensus on the same basis: consensus above the top of the range means the street expects a beat and raise; below the midpoint means low expectations.
 4. **What investors care about.** For the last reported quarter: `GetEarningsBrief` (summary, bullish and bearish points, quotes, guidance issued), `GetEarningsCallQuestions` (what analysts asked, and who), `GetEarningsCallThemeHistory` (new, recurring and dropped themes with tone).
 5. **KPIs and trend.** `GetCompanyKpis` with no `metric` lists every company-stated KPI; expand the two or three that drive the stock with `metric`. `GetFinancialFact` (`revenue`, `eps-diluted`, quarterly) for the last quarters. Report each key KPI as a trend over at least four quarters, not one reading.
@@ -24,7 +24,7 @@ Reports <date, time> (<confirmed or projected>). <one line on why this quarter m
 | EPS (<basis>) | ... | ... | ... |
 | <key KPI> | ... | ... | ... |
 
-**Guidance track record:** beat, met or missed its own range in N of the last M quarters with a verdict.
+**Guidance track record:** by metric and basis, with the number of comparable periods.
 **What to watch:** 3 to 5 items, each tied to a theme, analyst question or KPI trend.
 **Implied move:** ±X% by the <expiration> straddle, as of <time>.
 **Risks to the bar:** bearish points from the last brief that still apply.
