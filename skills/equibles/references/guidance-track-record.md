@@ -4,14 +4,17 @@ Read [the Equibles MCP contract](mcp-contract.md). How often management hits its
 
 ## Fetch
 
-1. `GetGuidance` with `maxReleases` 8 (about two years) to 16 or more for a longer record; `fiscalYear` narrows to one year's guidance as it evolved. Each row has the range, unit, GAAP basis, fiscal period and source; closed periods carry the reported actual and a verdict. A closed period without them has none on purpose, for example because the guide covers another period than the result or a stock split separates them.
+1. `GetGuidance` with `maxReleases` 8 (about two years) to 16 or more for a longer record; `fiscalYear` narrows to one year's guidance as it evolved. Each row has the range, unit, GAAP basis, fiscal period and source. Comparable rows carry the reported actual and a verdict.
 2. `GetEarningsBrief` for the latest call's guidance table and how it changed from the previous update.
 3. When the user asks how the market saw it: `GetAnalystEstimates` for consensus against the current guidance (same basis), and its snapshot history for whether analysts moved toward the range.
 
 ## Analyze
 
-- For each closed period: guided range, actual, verdict (above the top, within, below the bottom), and whether the range was later raised or cut before the period ended. List a closed period without a verdict as guided and never score it by hand.
-- Count it, over the periods with a verdict only: "beat the top of its revenue range in 7 of the last 8 quarters." Separate revenue from EPS and GAAP from adjusted.
+- For past guidance, show the range, reported actual, verdict (above, within, below), and any revisions before period end. If the verdict is missing, show the range as guided and leave it unscored.
+- Use the Kind, unit and Quote to identify company-wide revenue amounts and company-wide diluted EPS. Count only those verdicts in the company track record, once per fiscal period, metric and basis. Keep revenue and diluted EPS, GAAP and adjusted, and quarters and full years separate.
+- For your own tally, verify both the earliest comparable guide and the last guide before period end in the same currency. Check coverage notes and fetch the full fiscal year if results were truncated. If withheld, undated or missing releases could change either guide, exclude the period from both the hits and the denominator.
+- Say which guide the tally uses. If quoting the tool's combined tally, label it as comparisons across revenue and diluted EPS. For a metric-specific tally, say "beat the top of its company revenue range in 7 of 8 comparable quarters."
+- Report any verdicts for revenue growth, capital expenditure, or guidance for one segment, product or region separately, using the scope and fiscal period on each row. Exclude these rows from both the hits and the periods in the company track record.
 - Patterns worth naming: a company that guides conservatively and always beats (the market expects the beat), one that cuts mid-year repeatedly, a widening range, guidance withdrawn or no longer given.
 - The current outlook: today's range against consensus. Consensus above the top means the street expects a beat and raise; below the midpoint means low expectations.
 - If the coverage notes say the company states no guidance, say so plainly; many companies don't guide.
