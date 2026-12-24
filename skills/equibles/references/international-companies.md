@@ -7,7 +7,7 @@ Read [the Equibles MCP contract](mcp-contract.md). Equibles covers listings acro
 - `SearchListings` by name, ticker or ISIN returns every listing of the security with its `MIC:TICKER`, currency and whether it is the main listing. `ListExchanges` lists the codes, currencies and session hours. Never build a code yourself.
 - Use the main listing for fundamentals; a secondary listing or ADR resolves to the same company but trades in another currency. `GetStockProfile` lists the company's other listings.
 - Prices are in the trading currency; financials in the reporting currency; valuation multiples in USD where the tool says so. Name each currency, and convert only at a dated rate ([crypto and forex](crypto-and-forex.md)).
-- Fiscal years, IFRS line names and half-yearly reporting differ from US filers. Say so when comparing with US peers.
+- Fiscal years, IFRS line names and half-yearly reporting differ from US filers. Say so when comparing with US peers. Where filings state half-years and no quarters, figures come as `H1` and `H2`: set them against the same half of another year or against full years, never against a quarter.
 
 ## Data by kind, outside the US
 
