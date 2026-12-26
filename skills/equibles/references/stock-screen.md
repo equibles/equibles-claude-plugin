@@ -14,7 +14,7 @@ Read [the Equibles MCP contract](mcp-contract.md). A screen is a hypothesis writ
      - capital returns: `dividendyield, buybackyield, shareholderyield, payoutratio, dividendgrowth, dividendyears`
      - price: `change1w, change30d, change3m, change6m, changeytd, change1y, change5y, offhigh52, offlow52, pricesma50, pricesma200, rsi, beta, volatility, relativevolume, iv30, ivrank`
      - ownership: `institutionalownership, convictionshare, crowding, activeholderchange, holdertenure, costgap, shortinterest, daystocover, squeezescore, insidersentiment, insiderbuy`
-       - `insiderbuy` is officers' and directors' open-market purchases minus sales over 90 days, in USD, without trades filed under a Rule 10b5-1 plan. When every qualifying trade is a plan trade it is blank: leave it blank, and never read a missing value as purchases equal to sales or as nobody trading.
+       - `insiderbuy` is officers' and directors' open-market purchases minus sales over 90 days, in USD. Exclude all trades on filings with the Rule 10b5-1 box checked. The single box per filing can't tell you which trades were under a plan. If that excludes every qualifying trade, leave the figure blank. Never read a blank as zero, equal purchases and sales or no trades.
      An unknown key is answered with every accepted key; correct once from the reply.
    - Prefer bounds where one exists. Below Pro, a formula is limited to three plain conditions with one AND or OR; bounds are never limited.
    - Other markets: `market` with country codes (`GB,FR`, `JP`, `CA`) or `all`. A watchlist: `tickers` (up to 200).
