@@ -13,6 +13,7 @@ Only when the user asks how management explains the adjustments: `SearchDocument
 
 ## Analyze
 
+- When `GetNonGaapBridge` or `GetCompanyKpis` marks a figure "Scale not confirmed", keep its amount and unit as shown and carry the warning next to it. Check the source filing before using it in any calculation. A figure without the note is not proven correct.
 - Join adjusted and reported figures on the same fiscal period and basis. Show reported, adjusted, the absolute gap and the gap as a percent of reported.
 - Name the largest recurring add-backs. "One-time" restructuring charged in most years is a cost of doing business; say so with the count.
 - Stock-based compensation added back is a real cost to owners. Show it as a share of revenue and of adjusted profit, and the share-count trend that results.
