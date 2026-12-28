@@ -41,6 +41,7 @@
     "GetEquityRiskPremium",
     "GetEsgFacts",
     "GetEtfHoldings",
+    "GetEtfNavHistory",
     "GetEtfProfile",
     "GetExecutiveChanges",
     "GetExecutiveCompensation",
