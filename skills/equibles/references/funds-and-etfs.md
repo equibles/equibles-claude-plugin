@@ -10,9 +10,9 @@ Read [the Equibles MCP contract](mcp-contract.md). Answer what a fund holds, how
 
 ## Fetch by question
 
-- **An ETF's profile:** `GetEtfProfile`: settled performance, the latest NAV per share the sponsor published, assets, allocation and top holdings. Prices, options and shorts for the ETF ticker come from the stock tools.
-- **NAV per share on earlier dates, or its premium or discount over time:** `GetEtfNavHistory` with the exact listing (the US ticker or `MIC:TICKER` that `SearchEtfs` returns; `startDate` and `endDate` for a range). Each valuation date has its published NAV and, where comparable, the same day's as-traded close and the signed premium (+) or discount (−).
-- **The whole fund's estimated value since its last portfolio report:** `GetFundNavEstimate`: an estimate for the entire US fund series, every share class together. It is never a NAV per share, so don't compare it with a share price.
+- For an ETF's settled performance, assets, allocation, top holdings and the latest NAV per share its sponsor published, use `GetEtfProfile`. Prices, options and shorts for the ETF ticker come from the stock tools.
+- For NAV per share on earlier dates, use `GetEtfNavHistory` with the exact listing, either the US ticker or the `MIC:TICKER` that `SearchEtfs` returns. Add the optional `startDate` and `endDate` for a range. Where the same day's as-traded close is comparable, the row also gives it with the signed premium (+) or discount (−). Use only the comparisons it returns and never calculate a missing one.
+- For the estimated value of a whole US fund series since its last portfolio report, use `GetFundNavEstimate`. It covers every share class together and is never a NAV per share, so don't compare it with a share price.
 - **What it holds:** `GetEtfHoldings` (`maxResults` up to 500; coverage marked full or partial) or `GetFundProfile` for a registered fund's largest holdings from its latest portfolio report.
 - **Operations and costs:** `GetFundNcenReports`: the annual N-CEN data (service providers, securities lending, and other operational facts).
 - **Which funds hold a stock:** `GetFundsHoldingStock` (`registrantOrSeries` to filter by sponsor). With a `MIC:TICKER` it reads the fund regimes covered for that listing (Swedish funds, Canadian ETFs, Brazilian funds, and US funds that hold it), each in its own section; never add them together.
