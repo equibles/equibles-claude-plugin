@@ -10,7 +10,9 @@ Read [the Equibles MCP contract](mcp-contract.md). Answer what a fund holds, how
 
 ## Fetch by question
 
-- **An ETF's profile:** `GetEtfProfile`: settled performance, assets, allocation and top holdings. Prices, options and shorts for the ETF ticker come from the stock tools.
+- For an ETF's settled performance, assets, allocation, top holdings and the latest NAV per share its sponsor published, use `GetEtfProfile`. Prices, options and shorts for the ETF ticker come from the stock tools.
+- For NAV per share on earlier dates, use `GetEtfNavHistory` with the exact listing, either the US ticker or the `MIC:TICKER` that `SearchEtfs` returns. Add the optional `startDate` and `endDate` for a range. Where the same day's as-traded close is comparable, the row also gives it with the signed premium (+) or discount (−). Use only the comparisons it returns and never calculate a missing one.
+- For the estimated value of a whole US fund series since its last portfolio report, use `GetFundNavEstimate`. It covers every share class together and is never a NAV per share, so don't compare it with a share price.
 - **What it holds:** `GetEtfHoldings` (`maxResults` up to 500; coverage marked full or partial) or `GetFundProfile` for a registered fund's largest holdings from its latest portfolio report.
 - **Operations and costs:** `GetFundNcenReports`: the annual N-CEN data (service providers, securities lending, and other operational facts).
 - **Which funds hold a stock:** `GetFundsHoldingStock` (`registrantOrSeries` to filter by sponsor). With a `MIC:TICKER` it reads the fund regimes covered for that listing (Swedish funds, Canadian ETFs, Brazilian funds, and US funds that hold it), each in its own section; never add them together.
@@ -21,6 +23,8 @@ Read [the Equibles MCP contract](mcp-contract.md). Answer what a fund holds, how
 ## Read
 
 - Holdings carry their report date; fund portfolios are filed with a lag (US monthly reports are made public with a delay). Say the date.
+- Give a published NAV per share with its valuation date and currency. It can be older than the latest close and in another currency than the listing trades in.
+- A missing NAV, or a dash for the close or the premium or discount, is unavailable. Never fill it with another day's close, another listing or `GetFundNavEstimate`.
 - Weights are of net assets; positions can be derivatives, cash or bonds. Don't sum weights across funds.
 - An ETF ticker's price history is in [price and returns](price-and-returns.md); total return needs its distributions (`GetDividendHistory` works for ETFs).
 
