@@ -41,6 +41,10 @@ Some datasets need a paid Equibles plan (for example supply-chain relationships,
 - Fiscal periods follow the company's own calendar (`FY2026` may end in January 2026). Say so when it differs from the calendar year. Compare peers on the period-end dates the tools print, or with `basis: calendar` where offered.
 - Financial series show the latest restated value. `asOriginallyReported: true` gives the first filed value when the question is what was known at the time.
 - A figure marked preliminary comes from an earnings release not yet in the filed statements. Label it preliminary.
+- Company guidance can carry a date label. Keep the label next to the figure:
+  - "results released on <day>": quote the date with those words, never as the day of the call. The figures count as current guidance like any dated ones.
+  - "Date unconfirmed": give the figures, periods and source, and say they have no date. Never call them the current or latest guidance, even when nothing else is on file, and never compare them with dated guidance.
+  - "(possibly superseded)": a call without a date gave another figure for the same metric, period, basis and unit. Show both under their labels (`GetGuidance` lists the other one), call neither the current guidance, and judge no result by either.
 - Keep GAAP and adjusted (non-GAAP) figures apart and label each. Consensus EPS states its basis in parentheses when the source states one.
 - A dash or a withheld multiple means an input could not be proven. Report it as unavailable; never compute your own replacement.
 - Units and currency: US listings in USD; other listings in their trading or reporting currency, as each tool states. Normalize before comparing across currencies and say how.
