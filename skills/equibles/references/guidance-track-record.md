@@ -16,7 +16,7 @@ Read [the Equibles MCP contract](mcp-contract.md). How often management hits its
 - Say which guide the tally uses. If quoting the tool's combined tally, label it as comparisons across revenue and diluted EPS. For a metric-specific tally, say "beat the top of its company revenue range in 7 of 8 comparable quarters."
 - Report any verdicts for revenue growth, capital expenditure, or guidance for one segment, product or region separately, using the scope and fiscal period on each row. Exclude these rows from both the hits and the periods in the company track record.
 - Patterns worth naming: a company that guides conservatively and always beats (the market expects the beat), one that cuts mid-year repeatedly, a widening range, guidance withdrawn or no longer given.
-- The current outlook: today's range against consensus. Consensus above the top means the street expects a beat and raise; below the midpoint means low expectations.
+- The current outlook: today's range against consensus. Consensus above the top means the street expects a beat and raise; below the midpoint means low expectations. A range under "Date unconfirmed" or marked "(possibly superseded)" is not the current outlook: show it under its label, without this comparison.
 - If the coverage notes say the company states no guidance, say so plainly; many companies don't guide.
 
 ## Output

@@ -4,7 +4,7 @@ Read [the Equibles MCP contract](mcp-contract.md). Separate what management said
 
 ## Pick the call
 
-- `GetEarningsCallEvent` (omit the period for the latest, or give `fiscalYear` and `fiscalQuarter` on the company's calendar): the call date and the status of each material (transcript, audio, slides, release), with document ids and guidance rows from the release.
+- `GetEarningsCallEvent` (omit the period for the latest, or give `fiscalYear` and `fiscalQuarter` on the company's calendar): the call date and the status of each material (transcript, audio, slides, release), with document ids and guidance rows from the release and the call.
 - `ListInvestorEvents` with `eventType` (`EarningsCall`, `Conference`, `CapitalMarketsDay`, `AGM` and others) for every event and its event id. The latest event with a transcript is not always the newest event.
 
 ## Fetch by question
