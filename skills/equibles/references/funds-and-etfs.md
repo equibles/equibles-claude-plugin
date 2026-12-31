@@ -10,10 +10,10 @@ Read [the Equibles MCP contract](mcp-contract.md). Answer what a fund holds, how
 
 ## Fetch by question
 
-- For an ETF's settled performance, assets, allocation, top holdings and the latest NAV per share its sponsor published, use `GetEtfProfile`. Prices, options and shorts for the ETF ticker come from the stock tools.
+- For an ETF's settled performance, assets, allocation, top holdings and the latest NAV per share its sponsor published, use `ShowEtf` with the `ticker` when one ETF is the question, `GetEtfProfile` beside another subject. Prices, options and shorts for the ETF ticker come from the stock tools.
 - For NAV per share on earlier dates, use `GetEtfNavHistory` with the exact listing, either the US ticker or the `MIC:TICKER` that `SearchEtfs` returns. Add the optional `startDate` and `endDate` for a range. Where the same day's as-traded close is comparable, the row also gives it with the signed premium (+) or discount (−). Use only the comparisons it returns and never calculate a missing one.
 - For the estimated value of a whole US fund series since its last portfolio report, use `GetFundNavEstimate`. It covers every share class together and is never a NAV per share, so don't compare it with a share price.
-- **What it holds:** `GetEtfHoldings` (`maxResults` up to 500; coverage marked full or partial) or `GetFundProfile` for a registered fund's largest holdings from its latest portfolio report.
+- **What it holds:** `ShowEtf` with `maxResults` when it is the question, `GetEtfHoldings` beside another subject or for a second ETF (`maxResults` up to 500; coverage marked full or partial), or `GetFundProfile` for a registered fund's largest holdings from its latest portfolio report.
 - **Operations and costs:** `GetFundNcenReports`: the annual N-CEN data (service providers, securities lending, and other operational facts).
 - **Which funds hold a stock:** `GetFundsHoldingStock` (`registrantOrSeries` to filter by sponsor). With a `MIC:TICKER` it reads the fund regimes covered for that listing (Swedish funds, Canadian ETFs, Brazilian funds, and US funds that hold it), each in its own section; never add them together.
 - **A Brazilian fund's portfolio:** `GetFundProfile` with the id from `SearchFunds` or the register number.
@@ -32,4 +32,4 @@ Read [the Equibles MCP contract](mcp-contract.md). Answer what a fund holds, how
 
 The fund in one line (sponsor, assets, focus), then the requested table (holdings by weight, or funds by position size) with its date, and sources.
 
-**Card:** none.
+**Card (first call):** `ShowEtf` with the exact US ticker or `MIC:TICKER` for a question about one ETF. None for a mutual fund, NAV history, an overlap or which funds hold a stock.

@@ -2,9 +2,41 @@
   "author": {
     "name": "Equibles, Lda"
   },
-  "description": "Equibles gives ChatGPT sourced stock market data on more than 32,000 stocks in 21 countries, so answers come from filings and market records instead of recall.\n\nAsk for a live quote or a price chart with technical indicators, a company's financial statements, KPIs and guidance, or the exact passage in its filings and annual reports. Play an earnings call and read its transcript. Pull US option chains with greeks, implied volatility and open interest, 13F institutional holdings, insider transactions, congressional trades and short interest, European short-position disclosures, and Federal Reserve economic series.\n\nMore than 1.1 million filings and reports and 130,000 earnings call transcripts, each figure dated and sourced.",
+  "description": "Research US and international stocks in ChatGPT with sourced stock market data. See how analyst estimates for earnings per share (EPS) and revenue have changed. Check company guidance for the same period where available.\n\nUse the stock screener to find companies by growth, profitability or valuation. Chart stock prices with moving averages and other technical indicators. Compare valuation multiples, financial statements and company KPIs.\n\nFind the passage behind a number in an SEC filing or annual report and open the original document. Play an earnings call or read its transcript. Check 13F institutional holdings, insider transactions, congressional trades, short interest, European short-position disclosures and Federal Reserve economic series.\n\nExplore US option chains with Greeks, implied volatility and open interest. Coverage varies by company and market. Access to intraday prices, live quotes and option chains depends on your account. Equibles does not place trades or give investment advice.",
+  "keywords": [
+    "stock market data",
+    "stock prices",
+    "intraday prices",
+    "analyst estimates",
+    "earnings estimates",
+    "EPS revisions",
+    "company guidance",
+    "stock screener",
+    "price charts",
+    "valuation",
+    "financial statements",
+    "SEC filings",
+    "10-K",
+    "earnings call transcripts",
+    "13F holdings",
+    "insider transactions",
+    "congressional trades",
+    "short interest",
+    "option chains",
+    "implied volatility",
+    "technical indicators"
+  ],
   "interface": {
-    "capabilities": [],
+    "capabilities": [
+      "Track analyst estimates",
+      "Screen stocks",
+      "Chart stock prices",
+      "Compare valuations and financial statements",
+      "Search SEC filings",
+      "Play earnings calls",
+      "Review institutional holdings",
+      "Explore option chains"
+    ],
     "category": "Finance",
     "defaultPrompt": [
       "Compare NVDA's latest valuation, earnings, and institutional ownership with AMD.",
@@ -13,7 +45,7 @@
     ],
     "developerName": "Equibles, Lda",
     "displayName": "Equibles",
-    "longDescription": "Equibles gives ChatGPT sourced stock market data on more than 32,000 stocks in 21 countries, so answers come from filings and market records instead of recall.\n\nAsk for a live quote or a price chart with technical indicators, a company's financial statements, KPIs and guidance, or the exact passage in its filings and annual reports. Play an earnings call and read its transcript. Pull US option chains with greeks, implied volatility and open interest, 13F institutional holdings, insider transactions, congressional trades and short interest, European short-position disclosures, and Federal Reserve economic series.\n\nMore than 1.1 million filings and reports and 130,000 earnings call transcripts, each figure dated and sourced.",
+    "longDescription": "Research US and international stocks in ChatGPT with sourced stock market data. See how analyst estimates for earnings per share (EPS) and revenue have changed. Check company guidance for the same period where available.\n\nUse the stock screener to find companies by growth, profitability or valuation. Chart stock prices with moving averages and other technical indicators. Compare valuation multiples, financial statements and company KPIs.\n\nFind the passage behind a number in an SEC filing or annual report and open the original document. Play an earnings call or read its transcript. Check 13F institutional holdings, insider transactions, congressional trades, short interest, European short-position disclosures and Federal Reserve economic series.\n\nExplore US option chains with Greeks, implied volatility and open interest. Coverage varies by company and market. Access to intraday prices, live quotes and option chains depends on your account. Equibles does not place trades or give investment advice.",
     "privacyPolicyURL": "https://equibles.com/legal/privacy",
     "shortDescription": "Stock market data & options",
     "supportURL": "https://equibles.com/legal/contact",

@@ -27,7 +27,7 @@ Use Equibles as a research system, not a lookup table. Take the question as aske
 | Whether a multiple is high against its own history | [Valuation history](references/valuation-history.md) |
 | GAAP against company-adjusted results | [Adjusted earnings quality](references/adjusted-earnings-quality.md) |
 | What a filing says, with quotes and line citations | [Filing research](references/filing-research.md) |
-| Company news, events and executive changes | [News and events](references/news-and-events.md) |
+| Company news, events, executive changes and who reports earnings when | [News and events](references/news-and-events.md) |
 | What management said on a call, or a call to read or hear | [Earnings calls](references/earnings-calls.md) |
 
 ## One company: analysis
