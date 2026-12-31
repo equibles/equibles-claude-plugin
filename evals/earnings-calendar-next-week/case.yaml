@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: earnings-calendar-next-week
+expected_outcome: |
+  The larger US companies with a report in the window, each with its date and whether that date is confirmed, or a plain statement that few or none report in it.
